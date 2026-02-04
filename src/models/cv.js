@@ -10,6 +10,10 @@ module.exports = (sequelize, DataTypes)=>{
             Cv.hasMany(models.CvSkill, {
                 foreignKey: 'cv_id'
             })
+
+            Cv.hasMany(models.Experience, {
+                foreignKey: 'cv_id'
+            })
         }
     }
 
