@@ -56,6 +56,10 @@ module.exports = (sequelize, DataTypes)=>{
                     'doutorado'
                 ),
                 allowNull: false
+            },
+            work_mode: {
+                type: DataTypes.ENUM('remote', 'hybrid', 'onsite'),
+                defaultValue: 'onsite'
             }
 
         },
@@ -64,7 +68,9 @@ module.exports = (sequelize, DataTypes)=>{
             modelName: 'Cv',
             tableName: 'cvs',
             indexes: [
-                { fields: ['education_level']}
+                { fields: ['education_level']},
+                { fields: ['state', 'city']},
+                { fields: ['state', 'city', 'work_mode']}
             ]
         }
     )
