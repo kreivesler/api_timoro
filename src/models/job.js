@@ -6,6 +6,10 @@ module.exports = (sequelize, DataTypes)=>{
             Job.belongsTo(models.Company, {
                 foreignKey: 'company_id'
             })
+
+            Job.hasMany(models.Application, {
+                foreignKey: 'job_id'
+            })
         }
     }
     Job.init(
@@ -61,14 +65,20 @@ module.exports = (sequelize, DataTypes)=>{
                 validate: {
                     isInt: true
                 }
-            }
+            },
 
         },
         {
             sequelize,
             modelName: 'Job',
             tableName: 'jobs',
-            timestamps: true
+            timestamps: true,
+            indexes: [
+                { fields: ['company_id']},
+                { fields: ['remote']},
+                { fields: ['experience']},
+                { fields: ['nivel']}
+            ]
         }
     )
     return Job;

@@ -1,0 +1,41 @@
+const { Model } = require('sequelize')
+
+module.exports = (sequelize, DataTypes)=>{
+    class Application extends Model {
+        static associate(models){
+            Application.belongsTo(models.User, {
+                foreignKey: 'user_id'
+            })
+            
+            Application.belongsTo(models.Job, {
+                foreignKey: 'job_id'
+            })
+        }
+    }
+
+    Application.init(
+        {
+            id: {
+                type: DataTypes.UUID,
+                defaultValue: DataTypes.UUIDV4,
+                primaryKey: true
+            },
+            user_id: {
+                type: DataTypes.UUID,
+                allowNull: false
+            },
+            job_id: {
+                type: DataTypes.UUID,
+                allowNull: false
+            },
+
+        },
+        {
+            sequelize,
+            modelName: 'Application',
+            tableName: 'applications'
+        }
+    )
+
+    return Application;
+}

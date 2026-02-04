@@ -8,6 +8,10 @@ module.exports = (sequelize, DataTypes) =>{
             User.hasOne(models.Company, {
                 foreignKey: 'user_id'
             })
+
+            User.hasMany(models.Application, {
+                foreignKey: 'user_id'
+            })
         }
     }
 
