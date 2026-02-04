@@ -10,6 +10,10 @@ module.exports = (sequelize, DataTypes)=>{
             Company.belongsTo(models.Plan, {
                 foreignKey: 'plan_id'
             })
+
+            Company.hasMany(models.Plan, {
+                foreignKey: 'company_id'
+            })
         }
     }
 

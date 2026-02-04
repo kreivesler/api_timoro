@@ -20,6 +20,14 @@ module.exports = (sequelize, DataTypes)=>{
                 type: DataTypes.STRING(50),
                 allowNull: false
             },
+            max_jobs: {
+                type: DataTypes.INTEGER,
+                allowNull: false
+            },
+            max_candidates_per_job: {
+                type: DataTypes.INTEGER,
+                allowNull: false
+            },
             price: {
                 type: DataTypes.DECIMAL(10,2),
                 allowNull: false
