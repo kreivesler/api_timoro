@@ -3,7 +3,13 @@ const saltRounds = Number(process.env.SALT_ROUNDS || 10);
 const { Model } = require('sequelize')
 
 module.exports = (sequelize, DataTypes) =>{
-    class User extends Model {}
+    class User extends Model {
+        static associate(models){
+            User.hasOne(models.Company, {
+                foreignKey: 'user_id'
+            })
+        }
+    }
 
     User.init(
         {
@@ -34,7 +40,11 @@ module.exports = (sequelize, DataTypes) =>{
             },
             cpf: {
                 type: DataTypes.STRING(15),
-                allowNull: true
+                allowNull: true,
+                get(){
+                    const cpf = this.getDataValue('cpf')
+                    return cpf ? cpf.slice(0,6) + '*******' : null
+                }
             },
             password: {
                 type: DataTypes.STRING,
