@@ -28,17 +28,40 @@ module.exports = (sequelize, DataTypes)=>{
                 }
             },
             description: {
-                type: DataTypes.TEXT(800),
+                type: DataTypes.TEXT,
                 allowNull: false
             },
             experience: {
-                type: DataTypes.ENUM('none', 'Junior', 'Pleno', 'Senior'),
+                type: DataTypes.ENUM('none', 'junior', 'pleno', 'senior'),
                 allowNull: false
             },
             remote: {
                 type: DataTypes.BOOLEAN,
                 defaultValue: false
             },
+            nivel: {
+                type: DataTypes.ENUM('operational', 'assistant', 'strategic'),
+                allowNull: false
+            },
+            status: {
+                type: DataTypes.ENUM('open', 'closed', 'paused'),
+                defaultValue: 'open'
+            },
+            expires_at: {
+                type: DataTypes.DATE,
+                allowNull: true
+            },
+            published_at: {
+                type: DataTypes.DATE,
+                defaultValue: DataTypes.NOW
+            },
+            applications_count: {
+                type: DataTypes.INTEGER,
+                defaultValue: 0,
+                validate: {
+                    isInt: true
+                }
+            }
 
         },
         {

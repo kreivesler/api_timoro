@@ -41,7 +41,7 @@ module.exports = (sequelize, DataTypes)=>{
                 }
             },
             description: {
-                type: DataTypes.TEXT(1000),
+                type: DataTypes.TEXT,
                 allowNull: true,
                 set(value){
                     const rawValue = value.toUpperCase().trim()
