@@ -40,21 +40,33 @@ module.exports = (sequelize, DataTypes) =>{
                 type: DataTypes.STRING,
                 allowNull: false
             },
-            address: {
-                type: DataTypes.JSON,
-                allowNull: true,
-                get(){
-                    const rawValue = this.getDataValue('address')
-                    return rawValue ? { city: rawValue.city, state: rawValue.state, country: rawValue.country, district: rawValue.district } : null
-                }   
-            },
             phone_number: {
                 type: DataTypes.STRING(20)
             },
             role: {
                 type: DataTypes.ENUM('user','company','admin'),
                 defaultValue: 'user'
-            }
+            },
+            country: {
+                type: DataTypes.STRING(20),
+                allowNull: true
+            },
+            state: {
+                type: DataTypes.STRING(20),
+                allowNull: true
+            },
+            city: {
+                type: DataTypes.STRING(20),
+                allowNull: true
+            },
+            district: {
+                type: DataTypes.STRING(100),
+                allowNull: true
+            },
+            address: {
+                type: DataTypes.JSON,
+                allowNull: true,
+            },
 
         },
         {
