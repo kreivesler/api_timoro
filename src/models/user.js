@@ -12,6 +12,10 @@ module.exports = (sequelize, DataTypes) =>{
             User.hasMany(models.Application, {
                 foreignKey: 'user_id'
             })
+
+            User.hasMany(models.Cv, {
+                foreignKey: 'user_id'
+            })
         }
     }
 
