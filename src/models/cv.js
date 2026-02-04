@@ -6,6 +6,10 @@ module.exports = (sequelize, DataTypes)=>{
             Cv.belongsTo(models.User, {
                 foreignKey: 'user_id'
             })
+
+            Cv.hasMany(models.CvSkill, {
+                foreignKey: 'cv_id'
+            })
         }
     }
 
