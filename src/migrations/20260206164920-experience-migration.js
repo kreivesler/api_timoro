@@ -16,7 +16,9 @@ module.exports = {
         references: {
           model: 'cvs',
           key: 'id'
-        }
+        },
+        onUpdate: 'CASCADE',
+        onDelete: 'CASCADE'
       },
       company: {
         type: Sequelize.STRING(100),

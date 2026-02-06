@@ -16,7 +16,9 @@ module.exports = {
         references: {
           model: 'cvs',
           key: 'id'
-        }
+        },
+        onUpdate: 'CASCADE',
+        onDelete: 'CASCADE'
       },
       skill_id: {
         type: Sequelize.UUID,
@@ -24,7 +26,9 @@ module.exports = {
         references: {
           model: 'skills',
           key: 'id'
-        }
+        },
+        onUpdate: 'CASCADE',
+        onDelete: 'CASCADE'
       },
       level: {
         type: Sequelize.ENUM('basic', 'intermediate', 'advanced'),
