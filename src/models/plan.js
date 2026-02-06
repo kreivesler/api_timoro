@@ -37,7 +37,8 @@ module.exports = (sequelize, DataTypes)=>{
             sequelize,
             modelName: 'Plan',
             tableName: 'plans',
-            timestamps: true
+            timestamps: true,
+            underscored: true
         }
     )
 
