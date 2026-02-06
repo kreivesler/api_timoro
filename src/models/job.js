@@ -36,7 +36,7 @@ module.exports = (sequelize, DataTypes)=>{
                 allowNull: false
             },
             experience: {
-                type: DataTypes.ENUM('none', 'junior', 'pleno', 'senior'),
+                type: DataTypes.ENUM('sem-experiencia', 'junior', 'pleno', 'senior'),
                 allowNull: false
             },
             remote: {
@@ -73,6 +73,7 @@ module.exports = (sequelize, DataTypes)=>{
             modelName: 'Job',
             tableName: 'jobs',
             timestamps: true,
+            underscored: true,
             indexes: [
                 { fields: ['company_id']},
                 { fields: ['remote']},
