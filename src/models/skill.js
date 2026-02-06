@@ -14,14 +14,16 @@ module.exports = (sequelize, DataTypes)=>{
             id: {
                 type: DataTypes.UUID,
                 defaultValue: DataTypes.UUIDV4,
-                primaryKey: true
+                primaryKey: true,
+                allowNull: false
             },
             name: {
                 type: DataTypes.STRING(100),
                 allowNull: false
             },
             type: {
-                type: DataTypes.ENUM('hard','soft')
+                type: DataTypes.ENUM('hard','soft'),
+                allowNull: false
             }
         },
         {
