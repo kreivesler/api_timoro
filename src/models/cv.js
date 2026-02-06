@@ -60,6 +60,10 @@ module.exports = (sequelize, DataTypes)=>{
             work_mode: {
                 type: DataTypes.ENUM('remote', 'hybrid', 'onsite'),
                 defaultValue: 'onsite'
+            },
+            available_for_hire: {
+                type: DataTypes.BOOLEAN,
+                allowNull: false
             }
 
         },
@@ -70,7 +74,8 @@ module.exports = (sequelize, DataTypes)=>{
             indexes: [
                 { fields: ['education_level']},
                 { fields: ['state', 'city']},
-                { fields: ['state', 'city', 'work_mode']}
+                { fields: ['state', 'city', 'work_mode']},
+                { fields: ['available_for_hire']}
             ]
         }
     )
