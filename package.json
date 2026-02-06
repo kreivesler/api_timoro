@@ -1,7 +1,7 @@
 {
-  "name": "timoro_jobs",
+  "name": "timoro_talent",
   "version": "1.0.0",
-  "description": "API for Timoro jobs website",
+  "description": "API for Timoro talent website",
   "license": "ISC",
   "author": "Kreivesler Riley",
   "type": "commonjs",
