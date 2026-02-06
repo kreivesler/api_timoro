@@ -29,7 +29,8 @@ module.exports = (sequelize, DataTypes)=>{
                 allowNull: false
             },
             level: {
-                type: DataTypes.ENUM('basic', 'intermediate', 'advanced')
+                type: DataTypes.ENUM('basic', 'intermediate', 'advanced'),
+                allowNull: false
             }
         },
         {
