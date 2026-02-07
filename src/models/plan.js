@@ -24,7 +24,7 @@ module.exports = (sequelize, DataTypes)=>{
                 type: DataTypes.INTEGER,
                 allowNull: false
             },
-            max_candidates_per_job: {
+            max_candidates_per_jobs: {
                 type: DataTypes.INTEGER,
                 allowNull: false
             },
