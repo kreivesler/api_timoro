@@ -19,7 +19,7 @@ module.exports = async function loginService(email, password) {
     const token = jwt.sign(
         { id: user.id },
         process.env.JWT_SECRET,
-        { expiresIn: '7d'}
+        { expiresIn: process.env.JWT_EXPIRES || '7d' }
     )
 
     return { user, token }

@@ -2,6 +2,7 @@ require('dotenv').config()
 const express = require('express')
 const cors = require('cors')
 const cookieParser = require('cookie-parser')
+const authRoutes = require('./src/routes/authRoutes')
 
 const corsConfig = require('./src/config/cors')
 
@@ -21,6 +22,9 @@ app.use(cookieParser())
 app.use(cors(corsConfig))
 
 //routes
+app.use('/auth', authRoutes)
+
+//router test
 app.get('/api', (req, res)=>{
     res.send('Hello World!')
 })

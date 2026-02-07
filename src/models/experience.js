@@ -52,4 +52,6 @@ module.exports = (sequelize, DataTypes)=>{
             ]
         }
     )
+
+    return Experience
 }

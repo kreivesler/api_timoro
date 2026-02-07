@@ -9,7 +9,7 @@ module.exports = async (req, res) => {
         res.cookie('token', token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
-            sameSite: 'lax',
+            sameSite: 'lax',//none
             domain: '.timoro.com.br',
             maxAge: 1000 * 60 * 60 * 24 * 7
         })
@@ -18,7 +18,8 @@ module.exports = async (req, res) => {
             user: {
                 id: user.id,
                 email: user.email
-            }
+            },
+            message: 'Logged in'
         })
     } catch (err){
         res.status(401).json({ error: err.message })
