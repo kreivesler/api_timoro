@@ -1,8 +1,8 @@
 const db = require('../../models')
 const AppError = require('../../utils/appError')
-const Company = db.Company
 
 module.exports = async function deleteCompanyService(companyId) {
+    const Company = db.Company
     const company = await Company.findByPk(companyId)
 
     if(!company){

@@ -1,8 +1,8 @@
 const db = require('../../models')
 const AppError = require('../../utils/appError')
-const Company = db.Company
 
 module.exports = async function updateCompanyService(data) {
+    const Company = db.Company
     const company = await Company.update(data)
 
     if(!company){

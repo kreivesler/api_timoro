@@ -1,8 +1,9 @@
 const db = require('../../models')
 const AppError = require('../../utils/appError')
-const LIMIT = 20
+
 
 module.exports = async function listUserPerCompanyService(page) {
+    const LIMIT = 20
     const { count, rows } = await db.User.findAndCountAll({
         where: { role: 'company'},
         limit: LIMIT,
