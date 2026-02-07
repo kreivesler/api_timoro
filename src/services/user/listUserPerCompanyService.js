@@ -19,7 +19,7 @@ module.exports = async function listUserPerCompanyService(page) {
             amount: 0,
             amountPages: 0,
             page,
-            rows: 0
+            rows: []
         }
     }
 
