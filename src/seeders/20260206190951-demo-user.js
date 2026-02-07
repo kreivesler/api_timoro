@@ -5,11 +5,11 @@ const saltRounds = Number(process.env.SALT_ROUNDS || 10);
 module.exports = {
   async up (queryInterface, Sequelize) {
     const hashPass = await bcrypt.hash('john001', saltRounds)
-    
+
     await queryInterface.bulkInsert('users',[{
       id: Sequelize.literal('uuid_generate_v4()'),
       name: 'John Doe',
-      email: 'johndoe01@gmail.com',
+      email: 'johndoe02@gmail.com',
       password: hashPass,
       role: 'company',
       created_at: new Date(),
