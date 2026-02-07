@@ -89,8 +89,8 @@ module.exports = (sequelize, DataTypes)=>{
             indexes: [
                 { fields: ['company_id']},
                 { fields: ['remote']},
-                { fields: ['experience']},
-                { fields: ['nivel']}
+                { fields: ['nivel','experience']},
+                { fields: ['country', 'state', 'city']}
             ]
         }
     )
