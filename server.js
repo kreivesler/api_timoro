@@ -3,6 +3,5 @@ const app = require('./app')
 const PORT = process.env.PORT || 3000
 
 app.listen(PORT, ()=> {
-    console.log(process.env.JWT_SECRET)
     console.log(`Server running on port ${PORT}`)
 })
