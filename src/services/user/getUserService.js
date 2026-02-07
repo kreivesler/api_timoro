@@ -1,4 +1,5 @@
 const db = require('../../models')
+const AppError = require('../../utils/appError')
 const User = db.User
 
 module.exports = async function getUserService(userId) {
@@ -7,7 +8,7 @@ module.exports = async function getUserService(userId) {
     })
 
     if(!user){
-        throw new Error('User not found')
+        throw new AppError('User not found', 404)
     }
 
     return user
