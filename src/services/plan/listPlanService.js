@@ -1,5 +1,4 @@
 const db = require('../../models')
-const AppError = require('../../utils/appError')
 
 module.exports = async function listPlanService(page) {
     const limit = 20
