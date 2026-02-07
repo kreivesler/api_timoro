@@ -1,4 +1,3 @@
-const { use } = require('react')
 const loginService = require('../services/auth/loginService')
 
 module.exports = async (req, res) => {
