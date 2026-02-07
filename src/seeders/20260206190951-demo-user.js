@@ -14,7 +14,7 @@ module.exports = {
       role: 'company',
       created_at: new Date(),
       updated_at: new Date()
-    }], { individualHooks: true })
+    }])
   },
 
   async down (queryInterface, Sequelize) {
