@@ -7,7 +7,7 @@ module.exports = async function listJobRemoteWithLocationService(data,page) {
         where: { remote: true, status: 'open'},
         limit: limit,
         offset: (page - 1) * limit,
-        includes: [{ ...data }]
+        include: [{ ...data }]
     })
 
     if(count === 0){

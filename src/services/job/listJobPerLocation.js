@@ -6,7 +6,7 @@ module.exports = async function listJobPerLocation(data, page) {
         where: { status: 'open'},
         limit: limit,
         offset: (page - 1) * limit,
-        includes: [{ ...data }]
+        include: [{ ...data }]
     })
 
     if(count === 0){
