@@ -2,8 +2,7 @@ const db = require('../../models')
 const AppError = require('../../utils/appError')
 
 module.exports = async function getUserService(userId) {
-    const User = db.User
-    const user = await User.findByPk(userId, {
+    const user = await db.User.findByPk(userId, {
         attributes: { exclude: ['password']}
     })
 

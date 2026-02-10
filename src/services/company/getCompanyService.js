@@ -2,11 +2,10 @@ const db = require('../../models')
 const AppError = require('../../utils/appError')
 
 module.exports = async function getCompanyService(companyId) {
-    const Company = db.Company
-    const company = await Company.findByPk(companyId)
+    const company = await db.Company.findByPk(companyId)
 
     if(!company){
-        throw new AppError('Company not exist', 404)
+        throw new AppError('Company not found', 404)
     }
 
     return company

@@ -1,13 +1,15 @@
 const db = require('../../models')
 const AppError = require('../../utils/appError')
 
-module.exports = async function updateCompanyService(data) {
-    const Company = db.Company
-    const company = await Company.update(data)
+module.exports = async function updateCompanyService(id, data) {
+
+    const company = await db.Company.findByPk(id)
 
     if(!company){
-        throw new AppError('Company not updated', 400)
+        throw new AppError('Company not found', 404)
     }
 
+    await company.update(data)
+    
     return company
 }
