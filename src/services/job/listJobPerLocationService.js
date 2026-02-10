@@ -1,17 +1,18 @@
 const db = require('../../models')
 
-module.exports = async function listJobPerCompany(companyId, page) {
+module.exports = async function listJobPerLocationService(data, page) {
     const limit = 10
-
-    const { count, rows } = await db.Job.findAndCountAll({
-        where: { company_id: companyId },
+    const { count, rows } = await db.Jobs.findAndCountAll({
+        where: { status: 'open'},
         limit: limit,
-        offset: (page - 1) * limit
+        offset: (page - 1) * limit,
+        include: [{ ...data }]
     })
 
     if(count === 0){
         return { count: 0, countPages: 0, page: page, rows: []}
     }
+
 
     return { count: count, countPages: Math.ceil(count / limit), page: page, rows: rows }
 }
