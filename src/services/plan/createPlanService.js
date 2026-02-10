@@ -8,5 +8,5 @@ module.exports = async function createPlanService(data) {
         throw new AppError('Plan not created', 400)
     }
 
-    return true
+    return plan
 }

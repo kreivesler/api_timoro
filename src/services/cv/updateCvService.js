@@ -8,5 +8,5 @@ module.exports = async function updateCvService(data) {
         throw new AppError('Cv not found', 404)
     }
 
-    return true
+    return cv
 }

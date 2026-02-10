@@ -9,5 +9,5 @@ module.exports = async function updateCompanyService(data) {
         throw new AppError('Company not updated', 400)
     }
 
-    return true
+    return company
 }

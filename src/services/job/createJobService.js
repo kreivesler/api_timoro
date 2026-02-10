@@ -8,5 +8,5 @@ module.exports = async function createJobService(data) {
         throw new AppError('Job not created', 400)
     }
 
-    return true
+    return job
 }

@@ -8,5 +8,5 @@ module.exports = async function updateJobApplicationService(jobId, amount) {
 
     await job.update({ where: { applications_count: amount }})
 
-    return true
+    return job
 }

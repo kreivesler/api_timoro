@@ -8,5 +8,5 @@ module.exports = async function updateSkillService(data) {
         throw new AppError('Skill not updated', 400)
     }
 
-    return true
+    return skill
 }

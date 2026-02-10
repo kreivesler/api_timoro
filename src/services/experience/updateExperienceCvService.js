@@ -8,5 +8,5 @@ module.exports = async function updateExperienceCvService(data) {
         throw new AppError('Experience not found', 404)
     }
 
-    return true
+    return exp
 }

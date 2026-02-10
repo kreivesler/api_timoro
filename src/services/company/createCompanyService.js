@@ -9,5 +9,5 @@ module.exports = async function createCompanyService(data) {
         throw new AppError('Company not created', 400)
     }
 
-    return true
+    return company
 }

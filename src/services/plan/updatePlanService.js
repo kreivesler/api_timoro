@@ -8,5 +8,5 @@ module.exports = async function updatePlanService(data) {
         throw new AppError('Update plan failed', 400)
     }
 
-    return true
+    return plan
 }

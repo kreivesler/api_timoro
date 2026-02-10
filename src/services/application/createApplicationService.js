@@ -5,5 +5,5 @@ module.exports = async function createApplicationService(data) {
 
     if(!application) throw new AppError('Application not created', 400)
 
-    return true
+    return application
 }

@@ -8,5 +8,5 @@ module.exports = async function createCvService(data) {
         throw new AppError('Cv not created', 400)
     }
 
-    return true
+    return cv
 }

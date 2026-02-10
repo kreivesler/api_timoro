@@ -7,5 +7,5 @@ module.exports = async function updateUserService(data) {
     if(!user){
         throw new AppError('User not updated', 400)
     }
-    return true
+    return user
 }

@@ -7,5 +7,5 @@ module.exports = async function createUserService(data) {
     if(!user){
         throw new AppError('Error user not created', 400)
     }
-    return true
+    return user
 }

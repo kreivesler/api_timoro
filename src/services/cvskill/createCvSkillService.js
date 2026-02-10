@@ -7,5 +7,5 @@ module.exports = async function createCvSkillService(data) {
         throw new AppError('CvSkill not created', 400)
     }
 
-    return true
+    return cvSkill
 }

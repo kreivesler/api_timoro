@@ -8,5 +8,5 @@ module.exports = async function updateCvSkillService(data) {
         throw new AppError('CvSkill not updated', 400)
     }
 
-    return true
+    return cvSkill
 }
