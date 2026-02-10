@@ -1,4 +1,4 @@
-const createPlanService = require('../services/plan/createPlanService')
+const createPlanService = require('../../services/plan/createPlanService')
 
 module.exports = async function createPlanController(req, res, next) {
     try{
