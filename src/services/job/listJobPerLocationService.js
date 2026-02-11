@@ -1,12 +1,12 @@
 const db = require('../../models')
 
-module.exports = async function listJobPerLocationService(data, page) {
+module.exports = async function listJobPerLocationService(country, state, city, page) {
     const limit = 10
     const { count, rows } = await db.Jobs.findAndCountAll({
         where: { status: 'open'},
         limit: limit,
         offset: (page - 1) * limit,
-        include: [{ ...data }]
+        include: [country, state, city]
     })
 
     if(count === 0){

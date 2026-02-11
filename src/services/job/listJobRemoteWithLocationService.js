@@ -1,13 +1,13 @@
 const db = require('../../models')
 
-module.exports = async function listJobRemoteWithLocationService(data,page) {
+module.exports = async function listJobRemoteWithLocationService(country, page) {
     const limit = 10
 
     const { count, rows } = await db.Job.findAndCountAll({
         where: { remote: true, status: 'open'},
         limit: limit,
         offset: (page - 1) * limit,
-        include: [{ ...data }]
+        include: [country]
     })
 
     if(count === 0){
