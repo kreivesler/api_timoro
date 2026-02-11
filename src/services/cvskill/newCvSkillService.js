@@ -1,6 +1,7 @@
 const db = require('../../models')
 const AppError = require('../../utils/appError')
-module.exports = async function createCvSkillService(data) {
+
+module.exports = async function newCvSkillService(data) {
     const cvSkill = await db.CvSkill.create(data)
 
     if(!cvSkill){

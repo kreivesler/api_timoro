@@ -1,7 +1,7 @@
 const db = require('../../models')
 const { Op } = require('sequelize')
 
-module.exports = async function searchPublicJobService(filters) {
+module.exports = async function searchJobService(filters) {
     const limit = 10
     const where = {}
 

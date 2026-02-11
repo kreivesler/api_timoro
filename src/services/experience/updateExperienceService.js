@@ -1,7 +1,7 @@
 const db = require('../../models')
 const AppError = require('../../utils/appError')
 
-module.exports = async function updateExperienceCvService(id, data) {
+module.exports = async function updateExperienceService(id, data) {
     const exp = await db.Experience.findByPk(id)
 
     if(!exp){

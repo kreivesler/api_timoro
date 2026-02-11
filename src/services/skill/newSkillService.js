@@ -1,7 +1,7 @@
 const db = require('../../models')
 const AppError = require('../../utils/appError')
 
-module.exports = async function createSkillService(data) {
+module.exports = async function newSkillService(data) {
     const skill = await db.Skill.create(data)
 
     if(!skill){

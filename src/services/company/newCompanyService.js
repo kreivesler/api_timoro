@@ -1,7 +1,7 @@
 const db = require('../../models')
 const AppError = require('../../utils/appError')
 
-module.exports = async function createCompanyService(data) {
+module.exports = async function newCompanyService(data) {
     const company = await db.Company.create(data)
 
     if(!company){

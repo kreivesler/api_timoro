@@ -1,6 +1,6 @@
 const db = require('../../models')
 
-module.exports = async function searchPublicCvService(filters) {
+module.exports = async function searchCvService(filters) {
     const limit = 10
     const where = {}
     const include = []

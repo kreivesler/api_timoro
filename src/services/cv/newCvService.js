@@ -1,7 +1,7 @@
 const db = require('../../models')
 const AppError = require('../../utils/appError')
 
-module.exports = async function createCvService(data) {
+module.exports = async function newCvService(data) {
     const cv = await db.Cv.create(data)
 
     if(!cv){

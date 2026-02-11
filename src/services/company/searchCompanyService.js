@@ -1,7 +1,7 @@
 const db = require('../../models')
 const { Op } = require('sequelize')
 
-module.exports = async function searchPublicCompanyService(filters) {
+module.exports = async function searchCompanyService(filters) {
     const where = {}
 
     if(filters.name) where.name = { [Op.iLike]: `%${filters.name}%`}

@@ -1,7 +1,7 @@
 const db = require('../../models')
 const AppError = require('../../utils/appError')
 
-module.exports = async function createExperienceCvService(data) {
+module.exports = async function newExperienceService(data) {
     const experience = await db.Experience.create(data)
 
     if(!experience){

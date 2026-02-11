@@ -1,7 +1,7 @@
 const db = require('../../models')
 const AppError = require('../../utils/appError')
 
-module.exports = async function deleteExperienceCvService(expId) {
+module.exports = async function deleteExperienceService(expId) {
     const exp = await db.Experience.findByPk(expId)
 
     if(!exp) throw new AppError('Experience not found', 404)

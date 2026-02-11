@@ -1,7 +1,7 @@
 const db = require('../../models')
 const { Op } = require('sequelize')
 
-module.exports = async function countPublicJobService(filters) {
+module.exports = async function countJobService(filters) {
     const where = {}
 
     if(filters.status) where.status = filters.status

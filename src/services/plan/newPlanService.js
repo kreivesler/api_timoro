@@ -1,7 +1,7 @@
 const db = require('../../models')
 const AppError = require('../../utils/appError')
 
-module.exports = async function createPlanService(data) {
+module.exports = async function newPlanService(data) {
     const plan = await db.Plan.create(data)
 
     if(!plan){
