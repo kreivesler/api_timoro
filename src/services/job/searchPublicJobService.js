@@ -19,6 +19,7 @@ module.exports = async function searchPublicJobService(filters) {
         where,
         limit: limit,
         offset: (filters.page - 1) * limit,
+        distinct: true,
         include: [
             {
                 model: db.Company,
