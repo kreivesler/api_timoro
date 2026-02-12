@@ -11,6 +11,6 @@ router.post('/', create)
 router.get('/:id', getById)
 router.put('/:id', update)
 router.delete('/:id', remove)
-router.get('/:page', list)
+router.get('/p/:page', list)
 
 module.exports = router

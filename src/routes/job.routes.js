@@ -10,11 +10,11 @@ const list = require('../controllers/job/list.controller')
 const search = require('../controllers/job/search.controller')
 
 router.post('/', create)
+router.get('/search', search)
 router.get('/:id', getById)
 router.put('/:id', update)
 router.delete('/:id', remove)
 router.get('/', count)
 router.get('/:id/:page', list)
-router.get('/search', search)
 
 module.exports = router

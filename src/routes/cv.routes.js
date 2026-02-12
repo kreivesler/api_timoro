@@ -8,9 +8,10 @@ const remove = require('../controllers/cv/delete.controller')
 const search = require('../controllers/cv/search.controller')
 
 router.post('/', create)
+router.get('/search', search)
 router.get('/:id', getById)
 router.put('/:id', update)
 router.delete('/:id', remove)
-router.get('/search', search)
+
 
 module.exports = router

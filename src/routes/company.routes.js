@@ -9,10 +9,10 @@ const count = require('../controllers/company/count.controller')
 const search = require('../controllers/company/search.controller')
 
 router.post('/', create)
+router.get('/count', count)
+router.get('/search', search)
 router.get('/:id', getById)
 router.put('/:id', update)
 router.delete('/:id', remove)
-router.get('/', count)
-router.get('/search', search)
 
 module.exports = router
