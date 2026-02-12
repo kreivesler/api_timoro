@@ -2,7 +2,7 @@ const deletePlan = require('../../services/plan/delete.service')
 
 module.exports = async (req, res, next) => {
     try{
-        const id = req.params
+        const id = req.params.id
 
         await deletePlan(id)
 
