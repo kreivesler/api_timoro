@@ -30,6 +30,7 @@ module.exports = (sequelize, DataTypes)=>{
             sequelize,
             modelName: 'Skill',
             tableName: 'skills',
+            timestamps: false,
             indexes: [
                 { fields: ['name']}
             ]

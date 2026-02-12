@@ -13,7 +13,8 @@ module.exports = async function searchCv(filters) {
     if(filters.workMode) where.work_mode = filters.workMode
     if(filters.country) include.push({
         model: db.User,
-        where: { country: filters.country }
+        where: { country: filters.country },
+        attributes: []
     })
     
     if(filters.skill) include.push({
@@ -36,7 +37,8 @@ module.exports = async function searchCv(filters) {
         include,
         limit: limit,
         offset: (filters.page - 1) * limit,
-        distinct: true
+        distinct: true,
+        attributes: ['id', 'state', 'city', 'available_for_hire']
     })
 
     if(count === 0) return { count: 0, amountPages: 0, page: filters.page, rows: []}
