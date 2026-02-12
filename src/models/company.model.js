@@ -11,7 +11,7 @@ module.exports = (sequelize, DataTypes)=>{
                 foreignKey: 'plan_id'
             })
 
-            Company.hasMany(models.Plan, {
+            Company.hasMany(models.Job, {
                 foreignKey: 'company_id'
             })
         }
