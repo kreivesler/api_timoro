@@ -22,7 +22,7 @@ module.exports = async function searchJob(filters) {
         distinct: true,
         include: [{ model: db.Company, attributes: []}],
         order: [['created_at', 'DESC']],
-        attributes: { exclude: [ 'createdAt', 'updatedAt', 'description', 'nivel', 'status', 'published_at', 'applications_count', 'expires_at']}
+        attributes: ['id','company_id', 'title', 'country', 'state', 'city', 'remote', 'experience']
     })
 
     if(count === 0){
