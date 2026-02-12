@@ -7,7 +7,7 @@ module.exports = async function listUser(page, role) {
         where: { role: role},
         limit: limit,
         offset: (page - 1) * limit,
-        attributes: [{ exclude: ['password']}]
+        attributes: { exclude: ['password']}
     })
 
     if(count === 0){
