@@ -6,9 +6,9 @@ const getById = require('../controllers/experience/getById.controller')
 const update = require('../controllers/experience/update.controller')
 const remove = require('../controllers/experience/delete.controller')
 
-router.post('/experiences', create)
-router.get('/experiences/:id', getById)
-router.put('/experiences/:id', update)
-router.delete('/experiences/:id', remove)
+router.post('/', create)
+router.get('/:id', getById)
+router.put('/:id', update)
+router.delete('/:id', remove)
 
 module.exports = router

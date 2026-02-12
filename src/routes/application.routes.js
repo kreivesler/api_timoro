@@ -3,6 +3,6 @@ const router = express.Router()
 
 const create = require('../controllers/application/create.controller')
 
-router.post('/applications', create)
+router.post('/', create)
 
 module.exports = router

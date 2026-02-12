@@ -6,9 +6,9 @@ const getById = require('../controllers/cvskill/getById.controller')
 const update = require('../controllers/cvskill/update.controller')
 const remove = require('../controllers/cvskill/delete.controller')
 
-router.post('/cvskills', create)
-router.get('/cvskills/:id', getById)
-router.put('/cvskills/:id', update)
-router.delete('/cvskills/:id', remove)
+router.post('/', create)
+router.get('/:id', getById)
+router.put('/:id', update)
+router.delete('/:id', remove)
 
 module.exports = router

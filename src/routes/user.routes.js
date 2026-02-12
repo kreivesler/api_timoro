@@ -8,11 +8,11 @@ const remove = require('../controllers/user/delete.controller')
 const list = require('../controllers/user/list.controller')
 const login = require('../controllers/user/login.controller')
 
-router.post('/users', create)
-router.get('/users/:id', getById)
-router.put('/users/:id', update)
-router.delete('/users/:id', remove)
-router.get('/users/:page/:role', list)
+router.post('/', create)
+router.get('/:id', getById)
+router.put('/:id', update)
+router.delete('/:id', remove)
+router.get('/:page/:role', list)
 router.post('/login', login)
 
 module.exports = router

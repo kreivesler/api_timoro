@@ -7,10 +7,10 @@ const update = require('../controllers/cv/update.controller')
 const remove = require('../controllers/cv/delete.controller')
 const search = require('../controllers/cv/search.controller')
 
-router.post('/cvs', create)
-router.get('/cvs:id', getById)
-router.put('/cvs/:id', update)
-router.delete('/cvs/:id', remove)
-router.get('/cvs', search)
+router.post('/', create)
+router.get('/:id', getById)
+router.put('/:id', update)
+router.delete('/:id', remove)
+router.get('/search', search)
 
 module.exports = router

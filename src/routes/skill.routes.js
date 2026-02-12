@@ -7,10 +7,10 @@ const update = require('../controllers/skill/update.controller')
 const remove = require('../controllers/skill/delete.controller')
 const list = require('../controllers/skill/list.controller')
 
-router.post('/skills', create)
-router.get('/skills/:id', getById)
-router.put('/skills/:id', update)
-router.delete('/skills/:id', remove)
-router.get('/skills/:page', list)
+router.post('/', create)
+router.get('/:id', getById)
+router.put('/:id', update)
+router.delete('/:id', remove)
+router.get('/:page', list)
 
 module.exports = router

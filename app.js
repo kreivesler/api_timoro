@@ -2,7 +2,16 @@ require('dotenv').config()
 const express = require('express')
 const cors = require('cors')
 const cookieParser = require('cookie-parser')
-const authRoutes = require('./src/routes/authRoutes')
+
+const userRoutes = require('./src/routes/user.routes')
+const planRoutes = require('./src/routes/plan.routes')
+const companyRoutes = require('./src/routes/company.routes')
+const jobRoutes = require('./src/routes/job.routes')
+const skillRoutes = require('./src/routes/skill.routes')
+const cvRoutes = require('./src/routes/cv.routes')
+const cvSkillRoutes = require('./src/routes/cvskill.routes')
+const experienceRoutes = require('./src/routes/experience.routes')
+const applicationRoutes = require('./src/routes/application.routes')
 
 const corsConfig = require('./src/config/cors')
 
@@ -22,7 +31,15 @@ app.use(cookieParser())
 app.use(cors(corsConfig))
 
 //routes
-app.use('/auth', authRoutes)
+app.use('/plans', planRoutes)
+app.use('/users', userRoutes)
+app.use('/companies', companyRoutes)
+app.use('/jobs', jobRoutes)
+app.use('/skills', skillRoutes)
+app.use('/cvs', cvRoutes)
+app.use('/cvskills', cvSkillRoutes)
+app.use('/experiences', experienceRoutes)
+app.use('/applications', applicationRoutes)
 
 //router test
 app.get('/api', (req, res)=>{

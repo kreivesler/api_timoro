@@ -8,11 +8,11 @@ const remove = require('../controllers/company/delete.controller')
 const count = require('../controllers/company/count.controller')
 const search = require('../controllers/company/search.controller')
 
-router.post('/companies', create)
-router.get('/companies/:id', getById)
-router.put('/companies/:id', update)
-router.delete('/companies/:id', remove)
-router.get('/companies', count)
-router.get('/companies', search)
+router.post('/', create)
+router.get('/:id', getById)
+router.put('/:id', update)
+router.delete('/:id', remove)
+router.get('/', count)
+router.get('/search', search)
 
 module.exports = router
