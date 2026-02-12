@@ -1,4 +1,3 @@
-const { where } = require('sequelize')
 const db = require('../../models')
 
 module.exports = async function listUser(page, role) {
