@@ -6,7 +6,7 @@ module.exports = async function searchJob(filters) {
     const where = {}
 
     if(filters.title) where.title = { [Op.iLike]: `%${filters.title}%`}
-    if(filters.companyId) where.company_id = Number(filters.companyId)
+    if(filters.companyId) where.company_id = filters.companyId
     if(filters.status) where.status = filters.status || 'open'
     if(filters.country) where.country = filters.country
     if(filters.city) where.city = filters.city

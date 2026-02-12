@@ -10,7 +10,7 @@ module.exports = async function countJob(filters) {
     if(filters.city) where.city = filters.city
     if(filters.nivel) where.nivel = filters.nivel
     if(filters.experience) where.experience = filters.experience
-    if(filters.companyId) where.company_id = Number(filters.companyId)
+    if(filters.companyId) where.company_id = filters.companyId
     if(filters.title) where.title = { [Op.iLike]: `%${filters.title}%`}
     if(filters.remote) where.remote = filters.remote
 

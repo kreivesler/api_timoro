@@ -3,7 +3,7 @@ const db = require('../../models')
 module.exports = async function listJob(companyId, page) {
     const limit = 10
     const { count, rows } = await db.Job.findAndCountAll({
-        where: { company_id: Number(companyId) },
+        where: { company_id: companyId },
         limit: limit,
         offset: (page - 1) * limit
     })
