@@ -14,8 +14,8 @@ module.exports = async function getCvSkillsById(cvId) {
 
     return cvSkills.map(i => ({
         id: i.id,
-        name: i.skill.name,
-        type: i.skill.type,
+        name: i.Skill.name,
+        type: i.Skill.type,
         level: i.level
     }))
     

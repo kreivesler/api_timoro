@@ -8,9 +8,9 @@ const remove = require('../controllers/skill/delete.controller')
 const list = require('../controllers/skill/list.controller')
 
 router.post('/', create)
+router.get('/:page', list)
 router.get('/:id', getById)
 router.put('/:id', update)
 router.delete('/:id', remove)
-router.get('/:page', list)
 
 module.exports = router

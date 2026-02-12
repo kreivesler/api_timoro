@@ -9,10 +9,11 @@ const list = require('../controllers/user/list.controller')
 const login = require('../controllers/user/login.controller')
 
 router.post('/', create)
+router.get('/:page/:role', list)
+router.post('/login', login)
 router.get('/:id', getById)
 router.put('/:id', update)
 router.delete('/:id', remove)
-router.get('/:page/:role', list)
-router.post('/login', login)
+
 
 module.exports = router
