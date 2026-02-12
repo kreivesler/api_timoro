@@ -1,5 +1,5 @@
 const db = require('../../models')
-const AppError = require('../../utils/appError')
+const AppError = require('../../utils/error.utils')
 
 module.exports = async function createUser(data) {
     const user = await db.User.create(data)

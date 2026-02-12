@@ -1,5 +1,5 @@
 const db = require('../../models')
-const AppError = require('../../utils/appError')
+const AppError = require('../../utils/error.utils')
 
 module.exports = async function createExperience(data) {
     const experience = await db.Experience.create(data)

@@ -1,5 +1,5 @@
 const db = require('../../models')
-const AppError = require('../../utils/appError')
+const AppError = require('../../utils/error.utils')
 
 module.exports = async function getUserById(userId) {
     const user = await db.User.findByPk(userId, {

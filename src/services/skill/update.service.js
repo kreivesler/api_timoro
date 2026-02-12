@@ -1,5 +1,5 @@
 const db = require('../../models')
-const AppError = require('../../utils/appError')
+const AppError = require('../../utils/error.utils')
 
 module.exports = async function updateSkill(id, data) {
     const skill = await db.Skill.findByPk(id)

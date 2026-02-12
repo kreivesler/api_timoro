@@ -13,7 +13,7 @@ const cvSkillRoutes = require('./src/routes/cvskill.routes')
 const experienceRoutes = require('./src/routes/experience.routes')
 const applicationRoutes = require('./src/routes/application.routes')
 
-const corsConfig = require('./src/config/cors')
+const corsConfig = require('./src/config/cors.config')
 
 
 const app = express()

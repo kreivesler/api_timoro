@@ -1,7 +1,7 @@
 const db = require('../../models')
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
-const AppError = require('../../utils/appError')
+const AppError = require('../../utils/error.utils')
 
 module.exports = async function loginUser(email, password) {
     const user = await db.User.findOne({ where: { email }})
