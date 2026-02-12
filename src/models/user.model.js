@@ -85,6 +85,14 @@ module.exports = (sequelize, DataTypes) =>{
                 type: DataTypes.JSON,
                 allowNull: true,
             },
+            created_at: {
+                type: DataTypes.DATE,
+                allowNull: false
+            },
+            updated_at: {
+                type: DataTypes.DATE,
+                allowNull: false
+            }
 
         },
         {
