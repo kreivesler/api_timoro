@@ -7,9 +7,7 @@ module.exports = async function searchCompany(filters) {
     if(filters.name) where.name = { [Op.iLike]: `%${filters.name}%`}
     if(filters.cnpj) where.cnpj = filters.cnpj
 
-    const result = await db.Company.findMany({ where, attributes: ['id', 'name'] })
-
-    if(result === 0) return []
+    const result = await db.Company.findAll({ where, attributes: ['id', 'name'] })
 
     return result
 }
