@@ -33,8 +33,8 @@ module.exports = {
 
         },
         role: {
-          type: Sequelize.ENUM('user','company','admin'),
-          defaultValue: 'user'
+          type: Sequelize.ENUM('candidate','company','admin'),
+          defaultValue: 'candidate'
         },
         country: {
           type: Sequelize.STRING(20),
