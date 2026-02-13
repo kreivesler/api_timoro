@@ -1,9 +1,25 @@
 const db = require('../../models')
+const { redisClient } = require('../../config/redis.config')
+const { normalizeCvFilters } = require('../../utils/normalizeFilters.utils')
+const sortObject = require('../../utils/sortobject.utils')
 
 module.exports = async function searchCv(filters) {
     const limit = 10
     const where = {}
     const include = []
+
+    const normalized = normalizeCvFilters(filters)
+    const sorted = sortObject(normalized)
+    const key = `cvs:search:${JSON.stringify(sorted)}`
+
+    const cached = await redisClient.get(key)
+
+    if(cached){
+        console.log('CACHE HIT')
+        return JSON.parse(cached)
+    }
+
+    console.log('CACHE MISS')
 
     if(filters.availableForHire) where.available_for_hire = filters.availableForHire
     if(filters.educationLevel) where.education_level = filters.educationLevel
@@ -42,6 +58,13 @@ module.exports = async function searchCv(filters) {
     })
 
     if(count === 0) return { count: 0, amountPages: 0, page: filters.page, rows: []}
+
+    await redisClient.set(key, JSON.stringify({
+        count: count,
+        amountPages: Math.ceil(count / limit),
+        page: filters.page,
+        rows: rows
+    }), { EX: 60 })
 
     return {
         count: count,

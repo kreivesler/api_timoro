@@ -13,5 +13,18 @@ function normalizeJobFilters(filters){
     }
 }
 
+function normalizeCvFilters(filters){
+    return {
+        availableForHire: filters.availableForHire || null,
+        educationLevel: filters.educationLevel || null,
+        country: filters.country || null,
+        state: filters.state || null,
+        city: filters.city || null,
+        district: filters.district || null,
+        workMode: filters.workMode || null,
+        skill: filters.skill || null,
+        page: filters.page || 1
+    }
+}
 
-module.exports = { normalizeJobFilters }
+module.exports = { normalizeJobFilters, normalizeCvFilters }
