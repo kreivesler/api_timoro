@@ -1,6 +1,6 @@
 const { createClient } = require('redis')
 
-const redisClient = createClient({ url: process.env.REDIS_URL })
+const redisClient = createClient({ url: process.env.REDIS_URL || 'redis://127.0.0.1:6379' })
 
 redisClient.on('error', (err)=> { console.error('Redis error:', err)})
 
@@ -11,4 +11,11 @@ async function connectRedis() {
     } 
 }
 
-module.exports = { redisClient, connectRedis }
+async function closeRedis() {
+    if(redisClient.isOpen){
+        await redisClient.quit()
+        console.log('Redis closed')
+    }
+}
+
+module.exports = { redisClient, connectRedis, closeRedis }
