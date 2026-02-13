@@ -2,6 +2,7 @@ require('dotenv').config()
 const express = require('express')
 const cors = require('cors')
 const cookieParser = require('cookie-parser')
+const rateLimit = require('express-rate-limit')
 
 const userRoutes = require('./src/routes/user.routes')
 const planRoutes = require('./src/routes/plan.routes')
@@ -15,6 +16,10 @@ const applicationRoutes = require('./src/routes/application.routes')
 
 const corsConfig = require('./src/config/cors.config')
 
+const globalLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    max: 300
+})
 
 const app = express()
 
@@ -29,6 +34,9 @@ app.use(cookieParser())
 
 //cors
 app.use(cors(corsConfig))
+
+//limiter
+app.use(globalLimiter)
 
 //routes
 app.use('/plans', planRoutes)
