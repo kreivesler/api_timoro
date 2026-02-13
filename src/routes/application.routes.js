@@ -1,12 +1,17 @@
 const express = require('express')
 const router = express.Router()
 
+const auth = require('../middlewares/auth.middleware')
+const role = require('../middlewares/role.middleware')
+
 const create = require('../controllers/application/create.controller')
 const count = require('../controllers/application/count.controller')
-const list = require('../controllers/application/list.controller')
+const listCandidate = require('../controllers/application/listCandidate.controller')
+const listJobs = require('../controllers/application/listJobs.controller')
 
-router.post('/', create)
-router.get('/:jobId', count)
-router.get('/:jobId/:page', list)
+router.post('/', auth, role('user'), create)
+router.get('/:jobId',auth, role('company'), count)
+router.get('/:jobId/:page', listCandidate)
+router.get('/:userId/:page', listJobs)
 
 module.exports = router
