@@ -17,5 +17,14 @@ module.exports = async function listJobs(userId, page) {
 
     if(count === 0) return { count: 0, amountPages: 0, page: page, rows: []}
 
-    return { count: count, amountPages: Math.ceil(count / limit), page: page, rows: rows }
+    const list = rows.map(i => ({
+        id: i.id,
+        job_id: i.Job.id,
+        title: i.Job.title,
+        status: i.Job.status,
+        city: i.Job.city,
+        company: i.Job.Company.name
+    }))
+
+    return { count: count, amountPages: Math.ceil(count / limit), page: page, rows: list }
 }
