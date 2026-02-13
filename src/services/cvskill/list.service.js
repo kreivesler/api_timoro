@@ -4,7 +4,7 @@ const { redisClient } = require('../../config/redis.config')
 module.exports = async function listSkills(cvId, page) {
     const limit = 5
 
-    const key = `cvskill:search:${cvId}:${page}`
+    const key = `cvs:search:${cvId}:${page}`
     const cached = await redisClient.get(key)
 
     if(cached){

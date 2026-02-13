@@ -1,6 +1,5 @@
 const db = require('../../models')
 const AppError = require('../../utils/error.utils')
-const cvSkillCache = require('../../utils/cache/cvskill.cache')
 
 module.exports = async function updateCvSkill(id, data) {
     const cvSkill = await db.CvSkill.findByPk(id)
@@ -10,7 +9,6 @@ module.exports = async function updateCvSkill(id, data) {
     }
 
     await cvSkill.update(data)
-    await cvSkillCache.update(id)
     
     return cvSkill
 }
