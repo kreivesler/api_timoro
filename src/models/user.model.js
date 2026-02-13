@@ -62,8 +62,8 @@ module.exports = (sequelize, DataTypes) =>{
                 type: DataTypes.STRING(20)
             },
             role: {
-                type: DataTypes.ENUM('user','company','admin'),
-                defaultValue: 'user'
+                type: DataTypes.ENUM('candidate','company','admin'),
+                defaultValue: 'candidate'
             },
             country: {
                 type: DataTypes.STRING(20),

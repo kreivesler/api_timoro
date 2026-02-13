@@ -10,7 +10,9 @@ module.exports = async function listJobs(userId, page) {
             model: db.Job, 
             attributes: ['id', 'title', 'status', 'city'],
             include: [{ model: db.Company, attributes: ['name']}]
-        }]
+        }],
+        distinct: true,
+        attributes: ['id']
     })
 
     if(count === 0) return { count: 0, amountPages: 0, page: page, rows: []}
