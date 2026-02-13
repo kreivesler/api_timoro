@@ -4,7 +4,7 @@ const { redisClient } = require('../../config/redis.config')
 
 module.exports = async function getCvById(cvId) {
 
-    const key = `cvs:id:${cvId}`
+    const key = `cvs:${cvId}:id`
     const cached = await redisClient.get(key)
 
     if(cached){
