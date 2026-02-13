@@ -1,5 +1,6 @@
 const db = require('../../models')
 const AppError = require('../../utils/error.utils')
+const jobCache = require('../../utils/cache/job.cache')
 
 module.exports = async function updateJob(id, data) {
     const job = await db.Job.findByPk(id)
@@ -9,6 +10,7 @@ module.exports = async function updateJob(id, data) {
     }
 
     await job.update(data)
+    await jobCache.update(id)
 
     return job
 }

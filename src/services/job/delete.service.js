@@ -1,5 +1,6 @@
 const db = require('../../models')
 const AppError = require('../../utils/error.utils')
+const jobCache = require('../../utils/cache/job.cache')
 
 module.exports = async function deleteJob(jobId) {
     const job = await db.Job.findByPk(jobId)
@@ -9,6 +10,7 @@ module.exports = async function deleteJob(jobId) {
     }
 
     await job.destroy()
+    await jobCache.delete(jobId)
 
     return true
 }

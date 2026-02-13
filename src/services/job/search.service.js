@@ -1,9 +1,26 @@
 const db = require('../../models')
 const { Op } = require('sequelize')
+const { redisClient } = require('../../config/redis.config')
+const { normalizeJobFilters } = require('../../utils/normalizeFilters.utils')
+const sortObject = require('../../utils/sortobject.utils')
 
 module.exports = async function searchJob(filters) {
     const limit = 10
     const where = {}
+
+    const normalized = normalizeJobFilters(filters)
+    const sorted = sortObject(normalized)
+
+    const cacheKey = `jobs:search${JSON.stringify(sorted)}`
+
+    const cached = await redisClient.get(cacheKey)
+
+    if(cached) {
+        console.log('CACHE HIT')
+        return JSON.parse(cached)
+    }
+
+    console.log('CACHE MISS')
 
     if(filters.title) where.title = { [Op.iLike]: `%${filters.title}%`}
     if(filters.companyId) where.company_id = filters.companyId
@@ -13,6 +30,7 @@ module.exports = async function searchJob(filters) {
     if(filters.remote) where.remote = filters.remote
     if(filters.experience) where.experience = filters.experience
     if(filters.nivel) where.nivel = filters.nivel
+    if(filters.state) where.state = filters.state
 
 
     const { count, rows } = await db.Job.findAndCountAll({
@@ -28,6 +46,13 @@ module.exports = async function searchJob(filters) {
     if(count === 0){
         return { count: 0, amountPages: 0, page: filters.page, rows: []}
     }
+
+    await redisClient.set(cacheKey, JSON.stringify({
+        count: count,
+        amountPages: Math.ceil(count / limit),
+        page: filters.page,
+        rows: rows
+    }),{ EX: 60 })
 
     return {
         count: count,
