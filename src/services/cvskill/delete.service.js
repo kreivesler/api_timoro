@@ -1,5 +1,7 @@
 const db = require('../../models')
 const AppError = require('../../utils/error.utils')
+const cvSkillCache = require('../../utils/cache/cvskill.cache')
+
 module.exports = async function deleteCvSkill(cvSkillId) {
     const skill = await db.CvSkill.findByPk(cvSkillId)
 
@@ -8,6 +10,7 @@ module.exports = async function deleteCvSkill(cvSkillId) {
     }
 
     await skill.destroy()
+    await cvSkillCache.delete(cvSkillId)
 
     return true
 }

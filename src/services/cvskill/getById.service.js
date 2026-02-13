@@ -1,6 +1,17 @@
 const db = require('../../models')
+const { redisClient } = require('../../config/redis.config')
 
 module.exports = async function getCvSkillsById(cvId) {
+
+    const key = `cvskill:id:${cvId}`
+    const cached = await redisClient.get(key)
+
+    if(cached){
+        console.log('CACHED HIT')
+        return JSON.parse(cached)
+    }
+
+    console.log('CACHE MISS')
 
     const cvSkills = await db.CvSkill.findAll({
         where: { cv_id: cvId },
@@ -12,11 +23,15 @@ module.exports = async function getCvSkillsById(cvId) {
         return []
     }
 
-    return cvSkills.map(i => ({
+    const result = cvSkills.map(i => ({
         id: i.id,
         name: i.Skill.name,
         type: i.Skill.type,
         level: i.level
     }))
+
+    await redisClient.set(key, JSON.stringify(result), { EX: 60 })
+
+    return result
     
 }
