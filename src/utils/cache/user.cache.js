@@ -5,12 +5,12 @@ async function onCreateUser() {
 }
 
 async function onUpdateUser(userId) {
-    await dropCache(`users:id:${userId}`)
+    await dropCache(`users:${userId}:*`)
     await dropCache("users:search:*")
 }
 
 async function onDeleteUser(userId) {
-    await dropCache(`users:id:${userId}`)
+    await dropCache(`users:${userId}:*`)
     await dropCache("users:search:*")
 }
 

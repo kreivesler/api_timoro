@@ -4,7 +4,7 @@ const { redisClient } = require('../../config/redis.config')
 
 module.exports = async function getUserById(userId) {
 
-    const key = `users:id:${userId}`
+    const key = `users:${userId}:id`
 
     const cached = await redisClient.get(key)
 
