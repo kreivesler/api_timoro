@@ -3,7 +3,7 @@ const AppError = require('../../utils/error.utils')
 const { redisClient } = require('../../config/redis.config')
 
 module.exports = async function getJobById(jobId) {
-    const key = `jobs:id:${jobId}`
+    const key = `jobs:${jobId}:id`
 
     const cached = await redisClient.get(key)
     if(cached){

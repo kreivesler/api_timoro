@@ -5,12 +5,12 @@ async function onCreateJob() {
 }
 
 async function onUpdateJob(jobId) {
-    await dropCache(`jobs:id:${jobId}`)
+    await dropCache(`jobs:${jobId}:*`)
     await dropCache("jobs:search:*")
 }
 
 async function onDeleteJob(jobId) {
-    await dropCache(`jobs:id:${jobId}`)
+    await dropCache(`jobs:${jobId}:*`)
     await dropCache("jobs:search:*")
 }
 
