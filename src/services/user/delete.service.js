@@ -1,6 +1,6 @@
 const db = require('../../models')
 const AppError = require('../../utils/error.utils')
-
+const userCache = require('../../utils/cache/user.cache')
 
 module.exports = async function deleteUser(userId) {
     const User = db.User
@@ -11,6 +11,7 @@ module.exports = async function deleteUser(userId) {
     }
 
     await user.destroy()
+    await userCache.delete(userId)
 
     return true
 }

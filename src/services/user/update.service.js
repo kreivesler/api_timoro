@@ -1,5 +1,6 @@
 const db = require('../../models')
 const AppError = require('../../utils/error.utils')
+const userCache = require('../../utils/cache/user.cache')
 
 module.exports = async function updateUser(id, data) {
     const user = await db.User.findByPk(id)
@@ -9,6 +10,7 @@ module.exports = async function updateUser(id, data) {
     }
 
     await user.update(data)
+    await userCache.update(id)
     
     return user
 }
