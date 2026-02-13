@@ -16,7 +16,7 @@ async function startServer() {
         })
 
         async function shutdown() {
-            console.log('encerrando...')
+            console.log('✖ Closing server...')
 
             await redisClient.quit()
 
