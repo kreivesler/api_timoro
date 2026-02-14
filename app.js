@@ -24,7 +24,7 @@ const globalLimiter = rateLimit({
 const app = express()
 
 //parse JSON
-app.use(express.json())
+app.use(express.json({ limit: '10kb'}))
 
 //parse form-data
 app.use(express.urlencoded({ extended: true }))

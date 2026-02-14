@@ -10,7 +10,9 @@ module.exports = async function loginUser(email, password) {
         throw new AppError('Invalid credentials', 403)
     }
 
-    const valid = await bcrypt.compare(password, user.password)
+    const pepper = process.env.AUTH_PEPPER
+
+    const valid = await bcrypt.compare(password + pepper, user.password)
 
     if(!valid){
         throw new AppError('Invalid credentials', 403)

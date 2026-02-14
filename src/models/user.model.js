@@ -1,5 +1,6 @@
 const bcrypt = require('bcrypt');
 const saltRounds = Number(process.env.SALT_ROUNDS || 10);
+const pepper = process.env.AUTH_PEPPER
 const { Model } = require('sequelize')
 
 module.exports = (sequelize, DataTypes) =>{
@@ -96,11 +97,13 @@ module.exports = (sequelize, DataTypes) =>{
     )
 
     User.beforeCreate(async (user)=> {
-        user.password = await bcrypt.hash(user.password, saltRounds)
+        const passwordWithPepper = user.password + pepper
+        user.password = await bcrypt.hash(passwordWithPepper, saltRounds)
     })
     User.beforeUpdate(async (user) => {
         if(user.changed('password')){
-            user.password = await bcrypt.hash(user.password, saltRounds)
+            const passwordWithPepper = user.password + pepper
+            user.password = await bcrypt.hash(passwordWithPepper, saltRounds)
         }
     })
 
