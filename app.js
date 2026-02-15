@@ -4,6 +4,7 @@ const cors = require('cors')
 const cookieParser = require('cookie-parser')
 const rateLimit = require('express-rate-limit')
 
+const authRoutes = require('./src/routes/auth.routes')
 const userRoutes = require('./src/routes/user.routes')
 const planRoutes = require('./src/routes/plan.routes')
 const companyRoutes = require('./src/routes/company.routes')
@@ -39,6 +40,7 @@ app.use(cors(corsConfig))
 app.use(globalLimiter)
 
 //routes
+app.use('/auth', authRoutes)
 app.use('/plans', planRoutes)
 app.use('/users', userRoutes)
 app.use('/companies', companyRoutes)
