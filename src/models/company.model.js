@@ -14,6 +14,10 @@ module.exports = (sequelize, DataTypes)=>{
             Company.hasMany(models.Job, {
                 foreignKey: 'company_id'
             })
+
+            Company.hasMany(models.Notification, {
+                foreignKey: 'company_id'
+            })
         }
     }
 
