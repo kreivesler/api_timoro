@@ -24,13 +24,21 @@ module.exports = (sequelize, DataTypes)=>{
                 type: DataTypes.UUID,
                 allowNull: true
             },
-            company_id: {
-                type: DataTypes.UUID,
-                allowNull: true
+            type: {
+                type: DataTypes.STRING,
+                allowNull: false
+            },
+            title: {
+                type: DataTypes.STRING,
+                allowNull: false
             },
             message: {
                 type: DataTypes.STRING(400),
                 allowNull: false
+            },
+            read: {
+                type: DataTypes.BOOLEAN,
+                allowNull: true
             }
 
         },
@@ -42,8 +50,7 @@ module.exports = (sequelize, DataTypes)=>{
             underscored: true,
             indexes: [
                 { fields: ['user_id']},
-                { fields: ['message']},
-                { fields: ['company_id']}
+                { fields: ['message', 'title', 'type', 'read', 'user_id']}
             ]
         }
     )

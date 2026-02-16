@@ -17,17 +17,21 @@ module.exports = {
           key: 'id'
         }
       },
-      company_id: {
-        type: Sequelize.UUID,
-        allowNull: true,
-        references: {
-          model: 'companies',
-          key: 'id'
-        }
+      type: {
+        type: Sequelize.STRING,
+        allowNull: false
+      },
+      title: {
+        type: Sequelize.STRING,
+        allowNull: false
       },
       message: {
         type: Sequelize.STRING(400),
         allowNull: false
+      },
+      read: {
+        type: Sequelize.BOOLEAN,
+        allowNull: true
       }
     })
   },
