@@ -32,6 +32,10 @@ module.exports = {
       read: {
         type: Sequelize.BOOLEAN,
         allowNull: true
+      },
+      entity_id: {
+        type: Sequelize.UUID,
+        allowNull: false
       }
     })
   },

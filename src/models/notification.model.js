@@ -39,6 +39,10 @@ module.exports = (sequelize, DataTypes)=>{
             read: {
                 type: DataTypes.BOOLEAN,
                 allowNull: true
+            },
+            entity_id: {
+                type: DataTypes.UUID,
+                allowNull: false
             }
 
         },
@@ -50,7 +54,7 @@ module.exports = (sequelize, DataTypes)=>{
             underscored: true,
             indexes: [
                 { fields: ['user_id']},
-                { fields: ['message', 'title', 'type', 'read', 'user_id']}
+                { fields: ['type', 'read', 'user_id']}
             ]
         }
     )
