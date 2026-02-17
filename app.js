@@ -14,6 +14,7 @@ const cvRoutes = require('./src/routes/cv.routes')
 const cvSkillRoutes = require('./src/routes/cvskill.routes')
 const experienceRoutes = require('./src/routes/experience.routes')
 const applicationRoutes = require('./src/routes/application.routes')
+const notificationRoutes = require('./src/routes/notification.routes')
 
 const corsConfig = require('./src/config/cors.config')
 
@@ -50,6 +51,7 @@ app.use('/cvs', cvRoutes)
 app.use('/cvskills', cvSkillRoutes)
 app.use('/experiences', experienceRoutes)
 app.use('/applications', applicationRoutes)
+app.use('/notifications', notificationRoutes)
 
 //router test
 app.get('/api', (req, res)=>{
