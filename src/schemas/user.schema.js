@@ -20,7 +20,7 @@ const userSchema = {
     }),
     update: z.object({
         params: z.object({
-            id: z.uuidv4().require()
+            id: z.uuidv4()
         }),
         body: z.object({
             email: z.email().min(10).max(100).trim().optional(),
@@ -34,10 +34,10 @@ const userSchema = {
         })
     }),
     getById: z.object({
-        params: z.object({ id: z.uuidv4.require() })
+        params: z.object({ id: z.uuidv4() })
     }),
     remove: z.object({
-        params: z.object({ id: z.uuidv4.require() })
+        params: z.object({ id: z.uuidv4() })
     })
 }
 

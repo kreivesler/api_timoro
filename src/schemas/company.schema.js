@@ -4,8 +4,8 @@ const { name, cpf, phone } = require('../utils/regex.utils')
 module.exports = companySchema = {
     create: z.object({
         body: z.object({
-            user_id: z.uuidv4().trim().require(),
-            plan_id: z.uuidv4().trim().require(),
+            user_id: z.uuidv4().trim(),
+            plan_id: z.uuidv4().trim(),
             name: z.string().min(10).max(100).trim().regex(name),
             description: z.string().min(2).trim().optional(),
             cnpj: z.string().min(11).max(14).trim().regex(cpf),
@@ -16,7 +16,7 @@ module.exports = companySchema = {
     }),
     update: z.object({
         params: z.object({
-            id: z.uuidv4().trim().require()
+            id: z.uuidv4().trim()
         }),
         body: z.object({
             name: z.string().min(10).max(100).trim().regex(name).optional(),
@@ -28,12 +28,12 @@ module.exports = companySchema = {
     }),
     getById: z.object({
         params: z.object({
-            id: z.uuidv4().trim().require()
+            id: z.uuidv4().trim()
         })
     }),
     remove: z.object({
         params: z.object({
-            id: z.uuidv4().trim().require()
+            id: z.uuidv4().trim()
         })
     }),
     search: z.object({
