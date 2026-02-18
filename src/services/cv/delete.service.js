@@ -10,7 +10,7 @@ module.exports = async function deleteCv(cvId) {
     }
 
     await cv.destroy()
-    await cvCache.delete(cvId)
+    await cvCache.delete(cv.user_id)
 
     return true
 }

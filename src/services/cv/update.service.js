@@ -10,7 +10,7 @@ module.exports = async function updateCv(id, data) {
     }
     
     await cv.update(data)
-    await cvCache.update(id)
+    await cvCache.update(cv.user_id)
 
     return cv
 }

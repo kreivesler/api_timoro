@@ -4,13 +4,13 @@ async function onCreateCv() {
     await dropCache("cvs:search:*")
 }
 
-async function onUpdateCv(cvId) {
-    await dropCache(`cvs:${cvId}:*`)
+async function onUpdateCv(userId) {
+    await dropCache(`cvs:${userId}:*`)
     await dropCache("cvs:search:*")
 }
 
-async function onDeleteCv(cvId) {
-    await dropCache(`cvs:${cvId}:*`)
+async function onDeleteCv(userId) {
+    await dropCache(`cvs:${userId}:*`)
     await dropCache("cvs:search:*")
 }
 
