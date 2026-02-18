@@ -2,7 +2,7 @@ const loginUser = require('../../services/auth/login.service')
 
 module.exports = async (req, res, next) => {
     try{
-        const { email, password } = req.body
+        const { email, password } = req.validated.body
 
         const { user, token } = await loginUser(email, password)
 
