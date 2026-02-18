@@ -1,6 +1,8 @@
 const express = require('express')
 const router = express.Router()
 
+const auth = require('../middlewares/auth.middleware')
+const role = require('../middlewares/role.middleware')
 const validate = require('../middlewares/validate.middleware')
 const schema = require('../schemas/cv.schema')
 
@@ -10,11 +12,11 @@ const update = require('../controllers/cv/update.controller')
 const remove = require('../controllers/cv/delete.controller')
 const search = require('../controllers/cv/search.controller')
 
-router.post('/', validate(schema.create), create)
-router.get('/search', validate(schema.search), search)
-router.get('/:id', validate(schema.getById), getById)
-router.put('/:id', validate(schema.update), update)
-router.delete('/:id', validate(schema.remove), remove)
+router.post('/', auth, role('candidate'), validate(schema.create), create)
+router.get('/search', auth, role('company'), validate(schema.search), search)
+router.get('/:id', auth, validate(schema.getById), getById)
+router.put('/:id', auth, role('candidate'), validate(schema.update), update)
+router.delete('/:id', auth, role('candidate'), validate(schema.remove), remove)
 
 
 module.exports = router

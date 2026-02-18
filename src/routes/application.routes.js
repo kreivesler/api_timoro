@@ -10,9 +10,9 @@ const listCandidate = require('../controllers/application/listCandidate.controll
 const listJobs = require('../controllers/application/listJobs.controller')
 
 //after /route, auth, role('candidate'), controller
-router.post('/',  create)
-router.get('/j/:jobId', count)
-router.get('/j/:jobId/:page', listCandidate)
-router.get('/u/:userId/:page', listJobs)
+router.post('/', auth, role('candidate'),  create)
+router.get('/j/:jobId', auth, role('company'), count)
+router.get('/j/:jobId/:page', auth, role('company'), listCandidate)
+router.get('/u/:userId/:page', auth, role('candidate'), listJobs)
 
 module.exports = router
