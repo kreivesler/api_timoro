@@ -2,9 +2,10 @@ const newCv = require('../../services/cv/create.service')
 
 module.exports = async (req, res, next) => {
    try{
-    const cv = await newCv(req.body)
+      const data = req.validated.body
+      const cv = await newCv(data)
 
-    return res.status(201).json(cv)
+      return res.status(201).json(cv)
    }catch(err){
     next(err)
    } 
