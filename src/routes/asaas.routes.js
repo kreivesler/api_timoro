@@ -4,6 +4,6 @@ const router = express.Router()
 const asaasAuth = require('../middlewares/asaasAuth.middleware')
 const webhook = require('../controllers/asaas/asaas.controller')
 
-router.post('/webhook/asaas', asaasAuth, webhook)
+router.post('/asaas', asaasAuth, webhook)
 
 module.exports = router

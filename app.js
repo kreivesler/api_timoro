@@ -46,6 +46,9 @@ app.use(cors(corsConfig))
 //limiter
 app.use(globalLimiter)
 
+//webhooks
+app.use('/webhooks', asaasWebhook)
+
 //routes
 app.use('/auth', authRoutes)
 app.use('/plans', planRoutes)

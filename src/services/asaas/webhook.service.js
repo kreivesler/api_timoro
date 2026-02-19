@@ -20,9 +20,19 @@ module.exports = async function handleAsaasWebhook(data) {
         PAYMENT_OVERDUE: 'overdue',
         PAYMENT_DELETED: 'canceled'
     }
+    const priority = {
+        pending: 0,
+        overdue: 1,
+        canceled: 2,
+        paid: 3
+    }
 
     const newStatus = map[event]
     if(!newStatus) return
+
+    if(priority[newStatus] <= priority[paymentRow.status]){
+        return
+    }
 
     await paymentRow.update({ status: newStatus})
 
