@@ -1,5 +1,7 @@
 const { z } = require('zod')
 const regexValidate = require('../utils/regex.utils')
+const userType = ['candidate','company','admin_global']
+const companyRole = ['owner', 'admin', 'recruiter', 'viewer']
 
 const userSchema = {
     create: z.object({
@@ -9,12 +11,14 @@ const userSchema = {
             cpf: z.string().min(11).max(14).regex(regexValidate.cpf).trim(),
             password: z.string().min(5).max(8).regex(regexValidate.password).trim(),
             phone_number: z.string().min(9).max(11).regex(regexValidate.phone).trim(),
-            role: z.enum(['candidate','company','admin']).default('candidate'),
+            user_type: z.enum(userType),
             country: z.string().min(3).optional(),
             state: z.string().min(2).optional(),
             city: z.string().min(5).optional(),
             district: z.string().min(5).optional(),
-            address: z.json().optional()
+            address: z.json().optional(),
+            company_id: z.uuid().optional(),
+            company_role: z.enum(companyRole).optional()
         })
 
     }),
@@ -30,7 +34,8 @@ const userSchema = {
             state: z.string().min(2).optional(),
             city: z.string().min(5).optional(),
             district: z.string().min(5).optional(),
-            address: z.json().optional()
+            address: z.json().optional(),
+            company_role: z.enum(companyRole).optional()
         })
     }),
     getById: z.object({

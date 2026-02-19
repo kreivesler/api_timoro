@@ -18,6 +18,22 @@ module.exports = (sequelize, DataTypes)=>{
             Company.hasMany(models.Notification, {
                 foreignKey: 'company_id'
             })
+
+            Company.hasOne(models.BillingCustomer, {
+                foreignKey: 'company_id'
+            })
+
+            Company.hasOne(models.Subscription, {
+                foreignKey: 'company_id'
+            })
+
+            Company.hasMany(models.Payment, {
+                foreignKey: 'company_id'
+            })
+
+            Company.hasMany(models.User, {
+                foreignKey: 'company_id'
+            })
         }
     }
 

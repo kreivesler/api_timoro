@@ -21,6 +21,10 @@ module.exports = (sequelize, DataTypes) =>{
             User.hasMany(models.Notification, {
                 foreignKey: 'user_id'
             })
+
+            User.belongsTo(models.Company, {
+                foreignKey: 'company_id'
+            })
         }
     }
 
@@ -66,9 +70,9 @@ module.exports = (sequelize, DataTypes) =>{
             phone_number: {
                 type: DataTypes.STRING(20)
             },
-            role: {
-                type: DataTypes.ENUM('candidate','company','admin'),
-                defaultValue: 'candidate'
+            user_type: {
+                type: DataTypes.STRING,
+                allowNull: false
             },
             country: {
                 type: DataTypes.STRING(20),
@@ -90,13 +94,24 @@ module.exports = (sequelize, DataTypes) =>{
                 type: DataTypes.JSON,
                 allowNull: true,
             },
+            company_id:{
+                type: DataTypes.UUID,
+                allowNull: true
+            },
+            company_role: {
+                type: DataTypes.STRING,
+                allowNull: true
+            }
         },
         {
             sequelize,
             modelName: 'User',
             tableName: 'users',
             timestamps: true,
-            underscored: true
+            underscored: true,
+            indexes: [
+                {fields: ['company_id', 'email', 'country', 'state', 'city']}
+            ]
         }
     )
 
