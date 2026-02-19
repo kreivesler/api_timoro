@@ -10,6 +10,10 @@ module.exports = (sequelize, DataTypes)=>{
             Subscription.hasMany(models.Payment, {
                 foreignKey: 'subscription_id'
             })
+
+            Subscription.belongsTo(models.Plan, {
+                foreignKey: 'plan_id'
+            })
         }
     }
 
@@ -24,8 +28,8 @@ module.exports = (sequelize, DataTypes)=>{
                 type: DataTypes.UUID,
                 allowNull: false
             },
-            plan: {
-                type: DataTypes.STRING,
+            plan_id: {
+                type: DataTypes.UUID,
                 allowNull: false
             },
             price: {
@@ -37,7 +41,7 @@ module.exports = (sequelize, DataTypes)=>{
                 allowNull: false
             },
             status: {
-                type: DataTypes.ENUM('active','overdue','canceled','trial'),
+                type: DataTypes.STRING,
                 allowNull: false
             },
             started_at: {

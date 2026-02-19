@@ -19,9 +19,13 @@ module.exports = {
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE'
       },
-      plan: {
-        type: Sequelize.STRING,
-        allowNull: false
+      plan_id: {
+        type: Sequelize.UUID,
+        allowNull: false,
+        references: {
+          model: 'plans',
+          key: 'id'
+        }
       },
       price: {
         type: Sequelize.DECIMAL(10, 2),
@@ -32,7 +36,7 @@ module.exports = {
         allowNull: false
       },
       status: {
-        type: Sequelize.ENUM('active','overdue','canceled','trial'),
+        type: Sequelize.STRING,
         allowNull: false
       },
       started_at: {

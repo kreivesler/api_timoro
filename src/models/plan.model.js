@@ -6,6 +6,10 @@ module.exports = (sequelize, DataTypes)=>{
             Plan.hasMany(models.Company, {
                 foreignKey: 'plan_id'
             })
+
+            Plan.hasMany(models.Subscription, {
+                foreignKey: 'plan_id'
+            })
         }
     }
 
