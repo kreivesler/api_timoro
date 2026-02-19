@@ -3,6 +3,7 @@ const express = require('express')
 const cors = require('cors')
 const cookieParser = require('cookie-parser')
 const rateLimit = require('express-rate-limit')
+const helmet = require('helmet')
 
 const authRoutes = require('./src/routes/auth.routes')
 const userRoutes = require('./src/routes/user.routes')
@@ -24,6 +25,9 @@ const globalLimiter = rateLimit({
 })
 
 const app = express()
+
+//helmet
+app.use(helmet())
 
 //parse JSON
 app.use(express.json({ limit: '10kb'}))
