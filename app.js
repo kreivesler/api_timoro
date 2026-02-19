@@ -27,7 +27,7 @@ const globalLimiter = rateLimit({
 const app = express()
 
 //helmet
-app.use(helmet())
+app.use(helmet({ crossOriginResourcePolicy: false }))
 
 //parse JSON
 app.use(express.json({ limit: '10kb'}))
