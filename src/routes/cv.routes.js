@@ -12,11 +12,11 @@ const update = require('../controllers/cv/update.controller')
 const remove = require('../controllers/cv/delete.controller')
 const search = require('../controllers/cv/search.controller')
 
-router.post('/', auth, role('candidate'), validate(schema.create), create)
-router.get('/search', auth, role('company'), validate(schema.search), search)
-router.get('/:id', auth, validate(schema.getById), getById)
-router.put('/:id', auth, role('candidate'), validate(schema.update), update)
-router.delete('/:id', auth, role('candidate'), validate(schema.remove), remove)
+router.post('/', auth, role({ userTypes: ['candidate']}), validate(schema.create), create)
+router.get('/search', auth, role({ userTypes: ['company'], companyRoles: ['recruiter','admin']}), validate(schema.search), search)
+router.get('/:id', auth, role({ userTypes: ['candidate','company'], companyRoles: ['recruiter','admin']}), validate(schema.getById), getById)
+router.put('/:id', auth, role({ userTypes: ['candidate']}), validate(schema.update), update)
+router.delete('/:id', auth, role({ userTypes: ['candidate']}), validate(schema.remove), remove)
 
 
 module.exports = router

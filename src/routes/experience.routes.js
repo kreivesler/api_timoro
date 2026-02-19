@@ -9,9 +9,9 @@ const getById = require('../controllers/experience/getById.controller')
 const update = require('../controllers/experience/update.controller')
 const remove = require('../controllers/experience/delete.controller')
 
-router.post('/', auth, role('candidate'), create)
-router.get('/:id', auth, getById)
-router.put('/:id', auth, role('candidate'), update)
-router.delete('/:id', auth, role('candidate'), remove)
+router.post('/', auth, role({ userTypes: ['candidate']}), create)
+router.get('/:id', auth, role({ userTypes: ['candidate','company'], companyRoles: ['recruiter','admin']}), getById)
+router.put('/:id', auth, role({ userTypes: ['candidate']}), update)
+router.delete('/:id', auth, role({ userTypes: ['candidate']}), remove)
 
 module.exports = router

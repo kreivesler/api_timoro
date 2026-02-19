@@ -4,7 +4,7 @@ module.exports = function role({ userTypes = [], companyRoles = []}){
     return (req, res, next)=>{
         if(!req.user) throw new AppError('User not authenticated', 401)
         
-        const { userTypes, companyRole } = req.user
+        const { user_type, company_role } = req.user
 
         if(userTypes.length && !userTypes.includes(user_type)){
             throw new AppError('Forbidden', 403)
