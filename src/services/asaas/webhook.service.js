@@ -51,11 +51,16 @@ async function subscriptionWebhook(data) {
         where: { event_id: data.id}
     })
 
-    if(event) return
-
+    if(event) {
+        console.log('[WEBHOOK][SUBSCRIPTION] Event already processed: ', data.id)
+        return
+    }
     const subDb = await db.Subscription.findByPk(data.externalReference)
 
-    if(!subDb) return
+    if(!subDb) {
+        console.warn('[WEBHOOK][SUBSCRIPTION] Subscription not found:', data.externalReference)
+        return
+    }
 
     if(
         data.event === 'SUBSCRIPTION_CREATED' || 
@@ -71,12 +76,20 @@ async function subscriptionWebhook(data) {
         data.event === 'SUBSCRIPTION_INACTIVATED' || 
         data.event === 'SUBSCRIPTION_DELETED'
     ){
+        console.log('[WEBHOOK][SUBSCRIPTION] Downgrade for FREE plan:', {
+            companyId: subDb.company_id,
+            subscriptionId: subDb.id,
+            event: data.event
+        })
+
         await subDb.update({ status: data.subscription.status })
         
         await db.Company.update({ plan_id: FREE_PLAN_ID }, { where: { id: subDb.company_id }})
     }
 
     await db.Event.create({ event_id: data.id, event: data.event })
+
+    console.log('[WEBHOOK][SUBSCRIPTION] Event processed successfully:', data.id)
 
     return
 }
