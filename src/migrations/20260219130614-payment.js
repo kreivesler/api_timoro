@@ -51,6 +51,10 @@ module.exports = {
       },
       paid_at: {
         type: Sequelize.STRING
+      },
+      billing_type: {
+        type: Sequelize.STRING,
+        allowNull: false
       }
     })
   },

@@ -1,7 +1,8 @@
 const db = require('../../models')
 const { activatePlan, downgradePlan } = require('../subscription/subscription.service')
+const FREE_PLAN_ID = process.env.FREE_PLAN_ID
 
-module.exports = async function handleAsaasWebhook(data) {
+async function handleAsaasWebhook(data) {
     const { event, payment } = data
 
     if(!payment) return
@@ -44,3 +45,41 @@ module.exports = async function handleAsaasWebhook(data) {
         await downgradePlan(paymentRow.company_id)
     }
 }
+
+async function subscriptionWebhook(data) {
+    const event = await db.Event.findOne({ 
+        where: { event_id: data.id}
+    })
+
+    if(event) return
+
+    const subDb = await db.Subscription.findByPk(data.externalReference)
+
+    if(!subDb) return
+
+    if(
+        data.event === 'SUBSCRIPTION_CREATED' || 
+        data.event === 'SUBSCRIPTION_UPDATED'
+    ){
+        await subDb.update({
+            asaas_subscription_id: data.subscription.id,
+            status: data.subscription.status
+        })
+    } 
+
+    if(
+        data.event === 'SUBSCRIPTION_INACTIVATED' || 
+        data.event === 'SUBSCRIPTION_DELETED'
+    ){
+        await subDb.update({ status: data.subscription.status })
+        
+        await db.Company.update({ plan_id: FREE_PLAN_ID }, { where: { id: subDb.company_id }})
+    }
+
+    await db.Event.create({ event_id: data.id, event: data.event })
+
+    return
+}
+
+
+module.exports = { handleAsaasWebhook, subscriptionWebhook }

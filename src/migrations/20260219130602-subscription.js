@@ -19,9 +19,9 @@ module.exports = {
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE'
       },
-      asaas_sub_id: {
+      asaas_subscription_id: {
         type: Sequelize.STRING,
-        allowNull: false
+        allowNull: true
       },
       plan_id: {
         type: Sequelize.UUID,
@@ -37,19 +37,15 @@ module.exports = {
       },
       cycle: {
         type: Sequelize.STRING,
-        allowNull: false
+        allowNull: true
       },
       status: {
         type: Sequelize.STRING,
         allowNull: false
       },
-      date_created: {
-        type: Sequelize.DATEONLY,
-        defaultValue: Sequelize.NOW
-      },
       next_due_date: {
         type: Sequelize.DATEONLY,
-        allowNull: false
+        allowNull: true
       },
     })
   },

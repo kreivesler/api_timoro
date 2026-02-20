@@ -4,7 +4,7 @@
 module.exports = {
   async up (queryInterface, Sequelize) {
     await queryInterface.bulkInsert('plans',[{
-        id: Sequelize.literal('uuid_generate_v4()'),
+        id: "f56f2749-007f-46ef-af83-7c9f9e08b8f5",
         name: 'free company',
         max_jobs: 5,
         max_candidates_per_jobs: 30,

@@ -28,9 +28,9 @@ module.exports = (sequelize, DataTypes)=>{
                 type: DataTypes.UUID,
                 allowNull: false
             },
-            asaas_sub_id: {
+            asaas_subscription_id: {
                 type: DataTypes.STRING,
-                allowNull: false
+                allowNull: true
             },
             plan_id: {
                 type: DataTypes.UUID,
@@ -42,19 +42,15 @@ module.exports = (sequelize, DataTypes)=>{
             },
             cycle: {
                 type: DataTypes.STRING,
-                allowNull: false
+                allowNull: true
             },
             status: {
                 type: DataTypes.STRING,
                 allowNull: false
             },
-            date_created: {
-                type: DataTypes.DATEONLY,
-                defaultValue: DataTypes.NOW
-            },
             next_due_date: {
                 type: DataTypes.DATEONLY,
-                allowNull: false
+                allowNull: true
             }
         },
         {
@@ -64,7 +60,7 @@ module.exports = (sequelize, DataTypes)=>{
             timestamps: true,
             underscored: true,
             indexes: [
-                { fields: ['company_id','status','plan', 'next_due_date']}
+                { fields: ['company_id','status','plan_id', 'next_due_date', 'asaas_subscription_id','cycle']}
             ]
         }
     )

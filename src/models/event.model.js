@@ -14,9 +14,10 @@ module.exports = (sequelize, DataTypes)=> {
                 primaryKey: true,
                 defaultValue: DataTypes.UUIDV4
             },
-            webhook_event_id: {
+            event_id: {
                 type: DataTypes.STRING,
-                allowNull: false
+                allowNull: false,
+                unique: true
             },
             event: {
                 type: DataTypes.STRING,
@@ -30,7 +31,7 @@ module.exports = (sequelize, DataTypes)=> {
             timestamps: true,
             underscored: true,
             indexes: [
-                {fields: ['webhook_event_id', 'event']}
+                {fields: ['event_id', 'event']}
             ]
         }
     )

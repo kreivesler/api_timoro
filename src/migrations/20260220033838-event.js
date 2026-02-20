@@ -9,7 +9,7 @@ module.exports = {
         primaryKey: true,
         defaultValue: Sequelize.literal('uuid_generate_v4()')
       },
-      webhook_event_id: {
+      event_id: {
         type: Sequelize.STRING,
         allowNull: false
       },

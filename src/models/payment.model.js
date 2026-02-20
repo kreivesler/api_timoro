@@ -52,6 +52,10 @@ module.exports = (sequelize, DataTypes)=> {
             },
             paid_at: {
                 type: DataTypes.STRING
+            },
+            billing_type: {
+                type: DataTypes.STRING,
+                allowNull: false
             }
         },
         {
