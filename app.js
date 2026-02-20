@@ -5,7 +5,7 @@ const cookieParser = require('cookie-parser')
 const rateLimit = require('express-rate-limit')
 const helmet = require('helmet')
 
-const asaasWebhook = require('./src/routes/asaas.routes')
+const asaasWebhook = require('./src/routes/webhook.routes')
 
 const authRoutes = require('./src/routes/auth.routes')
 const userRoutes = require('./src/routes/user.routes')
