@@ -19,6 +19,10 @@ module.exports = {
         onUpdate: 'CASCADE',
         onDelete: 'CASCADE'
       },
+      asaas_sub_id: {
+        type: Sequelize.STRING,
+        allowNull: false
+      },
       plan_id: {
         type: Sequelize.UUID,
         allowNull: false,
@@ -27,30 +31,26 @@ module.exports = {
           key: 'id'
         }
       },
-      price: {
+      value: {
         type: Sequelize.DECIMAL(10, 2),
         allowNull: false
       },
-      billing_cycle: {
-        type: Sequelize.ENUM('monthly','yearly'),
+      cycle: {
+        type: Sequelize.STRING,
         allowNull: false
       },
       status: {
         type: Sequelize.STRING,
         allowNull: false
       },
-      started_at: {
-        type: Sequelize.DATE,
+      date_created: {
+        type: Sequelize.DATEONLY,
         defaultValue: Sequelize.NOW
       },
       next_due_date: {
         type: Sequelize.DATEONLY,
         allowNull: false
       },
-      asaas_subscription_id: {
-        type: Sequelize.STRING,
-        allowNull: true
-      }
     })
   },
 

@@ -18,7 +18,7 @@ module.exports = async function createPayment({
         payload.dueDate = dueDate
     }
 
-    const { data } = await asaas.post('/payments', payload)
+    const data = await asaas.post('/payments', payload)
 
     return data
 }

@@ -28,33 +28,33 @@ module.exports = (sequelize, DataTypes)=>{
                 type: DataTypes.UUID,
                 allowNull: false
             },
+            asaas_sub_id: {
+                type: DataTypes.STRING,
+                allowNull: false
+            },
             plan_id: {
                 type: DataTypes.UUID,
                 allowNull: false
             },
-            price: {
+            value: {
                 type: DataTypes.DECIMAL(10,2),
                 allowNull: false
             },
-            billing_cycle: {
-                type: DataTypes.ENUM('monthly','yearly'),
+            cycle: {
+                type: DataTypes.STRING,
                 allowNull: false
             },
             status: {
                 type: DataTypes.STRING,
                 allowNull: false
             },
-            started_at: {
-                type: DataTypes.DATE,
+            date_created: {
+                type: DataTypes.DATEONLY,
                 defaultValue: DataTypes.NOW
             },
             next_due_date: {
                 type: DataTypes.DATEONLY,
                 allowNull: false
-            },
-            asaas_subscription_id: {
-                type: DataTypes.STRING,
-                allowNull: true
             }
         },
         {
