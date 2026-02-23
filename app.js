@@ -28,6 +28,8 @@ const globalLimiter = rateLimit({
 
 const app = express()
 
+app.set('trust proxy', 1)
+
 //helmet
 app.use(helmet({ crossOriginResourcePolicy: false }))
 
