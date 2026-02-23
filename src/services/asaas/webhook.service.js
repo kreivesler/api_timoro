@@ -1,49 +1,39 @@
 const db = require('../../models')
 const { activatePlan, downgradePlan } = require('../subscription/subscription.service')
+const { createPayment, updatePayment } = require('../payment/payment.service')
 const FREE_PLAN_ID = process.env.FREE_PLAN_ID
 
 async function handleAsaasWebhook(data) {
-    const { event, payment } = data
-
-    if(!payment) return
-
-    const paymentRow = await db.Payment.findOne({ 
-        where: { asaas_payment_id: payment.id }
+    const payment = data.payment
+    const eventDb = await db.Event.findOne({ 
+        where: { event_id: data.id}
     })
 
-    if(!paymentRow) return
-
-    if(paymentRow.status === event) return
-
-    const map = {
-        PAYMENT_CONFIRMED: 'paid',
-        PAYMENT_RECEIVED: 'paid',
-        PAYMENT_OVERDUE: 'overdue',
-        PAYMENT_DELETED: 'canceled'
-    }
-    const priority = {
-        pending: 0,
-        overdue: 1,
-        canceled: 2,
-        paid: 3
-    }
-
-    const newStatus = map[event]
-    if(!newStatus) return
-
-    if(priority[newStatus] <= priority[paymentRow.status]){
+    if(eventDb) {
+        console.log('[WEBHOOK][PAYMENT] Event already processed: ', data.id)
         return
     }
 
-    await paymentRow.update({ status: newStatus})
-
-    if(newStatus === 'paid'){
-        await activatePlan(paymentRow.company_id)
+    switch(data.event){
+        case 'PAYMENT_CREATED':
+            await createPayment(payment)
+        break
+        case 'PAYMENT_CONFIRMED':
+            await updatePayment(payment)
+            await activatePlan(payment) //por enquanto estou aqui <<<
+        break
+        case 'PAYMENT_RECEIVED':
+            await updatePayment(payment)
+        break
+        case 'PAYMENT_OVERDUE':
+            await updatePayment(payment)
+        break
+        case 'PAYMENT_REFUNDED': 
+            await updatePayment(payment)
+        break
     }
 
-    if(newStatus === 'overdue' || newStatus === 'canceled'){
-        await downgradePlan(paymentRow.company_id)
-    }
+   
 }
 
 async function subscriptionWebhook(data) {

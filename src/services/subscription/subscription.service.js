@@ -1,19 +1,23 @@
 const db = require('../../models')
+const status = {
+    active: 'ACTIVE',
+    expired: 'EXPIRED',
+    inactive: 'INACTIVE'
+}
+const FREE_PLAN_ID = process.env.FREE_PLAN_ID
 
-
-async function activatePlan(companyId) {
-    const sub = await db.Subscription.finOne({ where: { company_id: companyId }})
+async function activatePlan(payment) {
+    const sub = await db.Subscription.findByPk(payment.externalReference)
 
     if(!sub) return
 
-    await sub.update({
-        status: 'active',
-        started_at: new Date()
-    })
+    if(sub.status !== status.active){
+        await sub.update({ status: status.active})
+    }
 
     await db.Company.update(
         { plan_id: sub.plan_id },
-        { where: { id: companyId }}
+        { where: { id: sub.company_id }}
     )
 }
 

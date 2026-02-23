@@ -30,7 +30,7 @@ module.exports = async function updateSubscription(companyId, planId, billingTyp
     await subDb.update({
         plan_id: plan.id,
         value: subAsaas.value,
-        status: 'pending',
+        status: 'PENDING',
         cycle: subAsaas.cycle,
     })
 
