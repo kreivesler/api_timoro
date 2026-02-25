@@ -24,4 +24,42 @@ async function updatePayment(payment) {
     return true
 }
 
-module.exports = { createPayment, updatePayment }
+async function verifyPayment(payment) {
+
+    const subDb = await db.Subscription.findByPk(payment.externalReference)
+
+    if(!subDb){
+        console.error('[WEBHOOK][PAYMENT] Subscription not found', payment.externalReference)
+        return
+    }
+    
+    const result = await db.Payment.findOne({
+        where: {
+            asaas_payment_id: payment.id,
+            subscription_id: payment.externalReference,
+            status: payment.status,
+            created_at: payment.dateCreated
+        }
+    })
+
+    if (!result){
+        await createPayment(payment)
+    }
+
+    return true
+}
+
+async function activePendingIssues(companyId) {
+    const pendingIssues = await db.Payment.findAll({
+        where: {
+            status: 'PENDING',
+            company_id: companyId
+        }
+    })
+
+    if(pendingIssues.length > 0)return true
+
+    return false
+}
+
+module.exports = { createPayment, updatePayment, verifyPayment, activePendingIssues }

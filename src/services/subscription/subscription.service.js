@@ -11,28 +11,31 @@ async function activatePlan(payment) {
 
     if(!sub) return
 
-    if(sub.status !== status.active){
-        await sub.update({ status: status.active})
+    const paymentDb = await db.Payment.findOne({
+        where: {
+            status: 'RECEIVED',
+            subscription_id: sub.id
+        }
+    })
+
+    if(paymentDb){
+        await db.Company.update(
+            { plan_id: sub.plan_id },
+            { where: { id: sub.company_id }}
+        )
     }
 
-    await db.Company.update(
-        { plan_id: sub.plan_id },
-        { where: { id: sub.company_id }}
-    )
+    return true
 }
 
 async function downgradePlan(companyId) {
-    const planFree = await db.Plan.findOne({ where: { name: 'plan free'}})
 
     await db.Company.update(
-        { plan_id: planFree.id },
+        { plan_id: FREE_PLAN_ID },
         { where: { id: companyId }}
     )
 
-    await db.Subscription.update(
-        { status: 'inactive' },
-        { where: { company_id: companyId }}
-    )
+    return true
 }
 
 module.exports = { activatePlan, downgradePlan }

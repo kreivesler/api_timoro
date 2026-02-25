@@ -1,6 +1,5 @@
 const db = require('../../models')
-const { activatePlan, downgradePlan } = require('../subscription/subscription.service')
-const { createPayment, updatePayment } = require('../payment/payment.service')
+const paymentService = require('../asaas/payment.service')
 const FREE_PLAN_ID = process.env.FREE_PLAN_ID
 
 async function handleAsaasWebhook(data) {
@@ -14,26 +13,8 @@ async function handleAsaasWebhook(data) {
         return
     }
 
-    switch(data.event){
-        case 'PAYMENT_CREATED':
-            await createPayment(payment)
-        break
-        case 'PAYMENT_CONFIRMED':
-            await updatePayment(payment)
-            await activatePlan(payment) //por enquanto estou aqui <<<
-        break
-        case 'PAYMENT_RECEIVED':
-            await updatePayment(payment)
-        break
-        case 'PAYMENT_OVERDUE':
-            await updatePayment(payment)
-        break
-        case 'PAYMENT_REFUNDED': 
-            await updatePayment(payment)
-        break
-    }
+    await paymentService(data.event, payment)
 
-   
 }
 
 async function subscriptionWebhook(data) {
@@ -66,15 +47,13 @@ async function subscriptionWebhook(data) {
         data.event === 'SUBSCRIPTION_INACTIVATED' || 
         data.event === 'SUBSCRIPTION_DELETED'
     ){
-        console.log('[WEBHOOK][SUBSCRIPTION] Downgrade for FREE plan:', {
+        console.log('[WEBHOOK][SUBSCRIPTION] Update subscription:', {
             companyId: subDb.company_id,
             subscriptionId: subDb.id,
             event: data.event
         })
 
         await subDb.update({ status: data.subscription.status })
-        
-        await db.Company.update({ plan_id: FREE_PLAN_ID }, { where: { id: subDb.company_id }})
     }
 
     await db.Event.create({ event_id: data.id, event: data.event })

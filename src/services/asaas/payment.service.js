@@ -1,24 +1,24 @@
 const asaas = require('../asaas/asaas.client')
+const { verifyPayment, createPayment, updatePayment } = require('../payment/payment.service')
 
-module.exports = async function createPayment({ 
-    customerId,
-    value,
-    description,
-    dueDate,
-    billingType // "BOLETO" or "PIX"
-}) {
-    const payload = {
-        customer: customerId,
-        billingType,
-        value,
-        description
-    }
+const updateCompanyPlan = require('../plan/plan.service')
 
-    if(billingType === "BOLETO"){
-        payload.dueDate = dueDate
-    }
+module.exports = async function paymentService(event, payment) {
+        switch(data.event){
+            case 'PAYMENT_CREATED':
+               await createPayment(payment)
+            break
+            case 'PAYMENT_CONFIRMED':
+                await updateCompanyPlan(payment)
+            break
+            case 'PAYMENT_RECEIVED':
 
-    const data = await asaas.post('/payments', payload)
+            break
+            case 'PAYMENT_OVERDUE':
 
-    return data
+            break
+            case 'PAYMENT_REFUNDED': 
+
+            break
+        }
 }

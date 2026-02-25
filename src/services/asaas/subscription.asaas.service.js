@@ -1,6 +1,6 @@
-const asaas = require('../asaas/asaas.client')
+const asaas = require('./asaas.client')
 
-module.exports = async function subscriptionAsaas(
+async function subscriptionAsaas(
     customer,
     billingType,
     value,
@@ -38,3 +38,27 @@ module.exports = async function subscriptionAsaas(
         externalReference: subscription.externalReference
     }
 }
+
+async function deleteSubscriptionAsaas(subscriptionId) {
+    const deletedSub = await asaas.delete(`/subscriptions/${subscriptionId}`)
+
+    return deletedSub
+}
+
+async function inativeSubscriptionAsaas(subscriptionId) {
+    const inativeSub = await asaas.put(`/subscription/${subscriptionId}`, {
+        status: 'INACTIVE'
+    })
+
+    return inativeSub
+}
+
+async function activeSubscriptionAsaas(subscriptionId) {
+        const activeSub = await asaas.put(`/subscription/${subscriptionId}`, {
+        status: 'ACTIVE'
+    })
+
+    return activeSub
+}
+
+module.exports = { subscriptionAsaas, deleteSubscriptionAsaas, activeSubscriptionAsaas, inativeSubscriptionAsaas }
