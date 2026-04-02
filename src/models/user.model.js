@@ -63,6 +63,30 @@ module.exports = (sequelize, DataTypes) =>{
                     return cpf ? cpf.slice(0,6) + '*******' : null
                 }
             },
+            birth_date: {
+                type: DataTypes.DATEONLY,
+                allowNull: false
+            },
+            age: {
+                type:  DataTypes.VIRTUAL,
+                get(){
+                    const rawValue = this.getDataValue('birth_date');
+                    if (!rawValue) return null;
+
+                    const birthDate = new Date(rawValue);
+                    const today = new Date();
+
+                    let age = today.getFullYear() - birthDate.getFullYear();
+                    const monthDiff = today.getMonth() - birthDate.getMonth();
+
+                    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                        age--;
+                    }
+
+                    return age;
+                    }
+                }
+            },
             password: {
                 type: DataTypes.STRING,
                 allowNull: false
