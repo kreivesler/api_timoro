@@ -11,15 +11,23 @@ module.exports = async function createApplication(data) {
 
     if(!job) throw new AppError('Job not found', 404)
 
-    const companyUserId = await db.Company.findByPk(job.company_id, { attributes: ['user_id']})
-
-    await Notification.newApplication(companyUserId, job.title, job.id)
-
-    // Fire AI Screening in background
-    const geminiService = require('../../services/ai/gemini.service')
-    geminiService.analyzeApplication(application.id).catch(err => {
-        console.error("Unhandeled outer error on AI screening:", err)
+    const company = await db.Company.findByPk(job.company_id, { 
+        attributes: ['user_id', 'plan_id'],
+        include: [{ model: db.Plan, attributes: ['has_ai_screening'] }]
     })
+
+    await Notification.newApplication(company.user_id, job.title, job.id)
+
+    // Check if company plan has AI screening
+    if (company.Plan && company.Plan.has_ai_screening) {
+        // Fire AI Screening in background
+        const geminiService = require('../../services/ai/gemini.service')
+        geminiService.analyzeApplication(application.id).catch(err => {
+            console.error("Unhandled outer error on AI screening:", err)
+        })
+    } else {
+        application.update({ ai_score: null, ai_reason: "Funcionalidade de Triagem por I.A indisponível neste Plano." }).catch(()=>{})
+    }
 
     return application
 }

@@ -6,6 +6,9 @@ module.exports = (sequelize, DataTypes)=>{
             Subscription.belongsTo(models.Company, {
                 foreignKey: 'company_id'
             })
+            Subscription.belongsTo(models.User, {
+                foreignKey: 'user_id'
+            })
 
             Subscription.hasMany(models.Payment, {
                 foreignKey: 'subscription_id'
@@ -26,7 +29,11 @@ module.exports = (sequelize, DataTypes)=>{
             },
             company_id: {
                 type: DataTypes.UUID,
-                allowNull: false
+                allowNull: true
+            },
+            user_id: {
+                type: DataTypes.UUID,
+                allowNull: true
             },
             asaas_subscription_id: {
                 type: DataTypes.STRING,

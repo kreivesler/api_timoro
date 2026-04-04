@@ -142,6 +142,20 @@ module.exports = (sequelize, DataTypes) =>{
             accepted_terms_at: {
                 type: DataTypes.DATE,
                 allowNull: false
+            },
+            is_premium: {
+                type: DataTypes.BOOLEAN,
+                defaultValue: false,
+                allowNull: false
+            },
+            ai_daily_usage: {
+                type: DataTypes.INTEGER,
+                defaultValue: 0,
+                allowNull: false
+            },
+            last_ai_usage_date: {
+                type: DataTypes.DATEONLY,
+                allowNull: true
             }
         },
         {

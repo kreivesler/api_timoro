@@ -41,6 +41,13 @@ async function subscriptionWebhook(data) {
             asaas_subscription_id: data.subscription.id,
             status: data.subscription.status
         })
+
+        if(data.subscription.status === 'ACTIVE' && subDb.user_id) {
+            await db.User.update(
+                { is_premium: true, last_ai_usage_date: null, ai_daily_usage: 0 },
+                { where: { id: subDb.user_id } }
+            )
+        }
     } 
 
     if(
@@ -49,11 +56,19 @@ async function subscriptionWebhook(data) {
     ){
         console.log('[WEBHOOK][SUBSCRIPTION] Update subscription:', {
             companyId: subDb.company_id,
+            userId: subDb.user_id,
             subscriptionId: subDb.id,
             event: data.event
         })
 
         await subDb.update({ status: data.subscription.status })
+
+        if(subDb.user_id) {
+            await db.User.update(
+                { is_premium: false },
+                { where: { id: subDb.user_id } }
+            )
+        }
     }
 
     await db.Event.create({ event_id: data.id, event: data.event })

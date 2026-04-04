@@ -117,3 +117,55 @@ Retorne EXATAMENTE UM JSON:
         }
     }
 }
+
+exports.validateKYCIdentity = async (documentBuffer, docMimeType, selfieBuffer, selfieMimeType) => {
+    try {
+        if (!ai) throw new Error("AI Credentials not configured")
+
+        const prompt = `Você é um rigoroso agente de segurança contra fraudes (KYC Brasileiro).
+Analise as duas imagens fornecidas (Selfie do candidato na webcam e a foto de um Documento Oficial - CNH ou Novo RG/CIN):
+1. Verifique rigorosamente se a foto do documento apresenta sinais de manipulação, sobreposição digital, recortes de photoshop no rosto ou fontes de texto claramente fraudadas.
+2. Compare os traços faciais da Selfie com o rosto impresso no documento. Eles pertencem à mesma pessoa biológica?
+3. Extraia o CPF do documento (apenas os números).
+4. Extraia a Data de Nascimento do documento no formato YYYY-MM-DD.
+5. Baseado na data, a pessoa tem 18 anos completos ou mais?
+
+Responda EXATAMENTE neste template JSON:
+{
+  "is_frauded_or_manipulated": <true/false (true apenas se o doc parecer montagem flagrante)>,
+  "face_match": <true/false>,
+  "is_over_18": <true/false>,
+  "cpf": "<string ou null>",
+  "birth_date": "<YYYY-MM-DD ou null>",
+  "reason": "<relato muito curto justificando reprovação ou aprovação>"
+}`
+
+        const docPart = {
+            inlineData: {
+                data: documentBuffer.toString("base64"),
+                mimeType: docMimeType
+            }
+        };
+
+        const selfiePart = {
+            inlineData: {
+                data: selfieBuffer.toString("base64"),
+                mimeType: selfieMimeType
+            }
+        };
+
+        const response = await ai.models.generateContent({
+            model: 'gemini-2.5-flash',
+            contents: [prompt, docPart, selfiePart],
+            config: {
+                responseMimeType: "application/json"
+            }
+        });
+
+        return JSON.parse(response.text());
+
+    } catch (err) {
+        console.error("[AI KYC] Error validating identity:", err.message);
+        throw new Error("Não foi possível processar a validação facial no momento.");
+    }
+}

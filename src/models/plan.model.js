@@ -35,6 +35,11 @@ module.exports = (sequelize, DataTypes)=>{
             price: {
                 type: DataTypes.DECIMAL(10,2),
                 allowNull: false
+            },
+            has_ai_screening: {
+                type: DataTypes.BOOLEAN,
+                defaultValue: false,
+                allowNull: false
             }
         },
         {

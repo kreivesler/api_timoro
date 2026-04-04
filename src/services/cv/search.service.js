@@ -45,7 +45,7 @@ module.exports = async function searchCv(filters) {
 
     include.push({
         model: db.User,
-        attributes: ['id','name']
+        attributes: ['id','name', 'is_premium']
     })
 
     const { count, rows } = await db.Cv.findAndCountAll({
@@ -54,7 +54,10 @@ module.exports = async function searchCv(filters) {
         limit: limit,
         offset: (filters.page - 1) * limit,
         distinct: true,
-        attributes: ['id', 'state', 'city', 'available_for_hire']
+        attributes: ['id', 'state', 'city', 'available_for_hire'],
+        order: [
+            [db.User, 'is_premium', 'DESC']
+        ]
     })
 
     if(count === 0) return { count: 0, amountPages: 0, page: filters.page, rows: []}
