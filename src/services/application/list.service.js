@@ -25,18 +25,22 @@ module.exports = async function listCandidatesPerJob(jobId, page) {
                 include: { model: db.Cv, attributes: ['id']}
             }
         ],
-        attributes: []
+        attributes: ['id', 'ai_score', 'ai_reason'],
+        order: [['ai_score', 'DESC NULLS LAST']]
     })
 
     if(count === 0)return { count: 0, amountPages: 0, page: page, rows: [] }
 
     const candidates = rows.map(i =>({ 
-        id: i.User.id, 
+        id: i.User.id,
+        application_id: i.id,
+        ai_score: i.ai_score,
+        ai_reason: i.ai_reason,
         name: i.User.name, 
         email: i.User.email, 
         phone_number: i.User.phone_number, 
         city: i.User.city, 
-        cv_id: i.User.Cv.id 
+        cv_id: i.User.Cv ? i.User.Cv.id : null 
     }))
 
     await redisClient.set(key, JSON.stringify(candidates), { EX: 60 })

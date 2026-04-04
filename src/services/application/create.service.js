@@ -15,5 +15,11 @@ module.exports = async function createApplication(data) {
 
     await Notification.newApplication(companyUserId, job.title, job.id)
 
+    // Fire AI Screening in background
+    const geminiService = require('../../services/ai/gemini.service')
+    geminiService.analyzeApplication(application.id).catch(err => {
+        console.error("Unhandeled outer error on AI screening:", err)
+    })
+
     return application
 }

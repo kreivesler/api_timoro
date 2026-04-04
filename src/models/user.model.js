@@ -25,6 +25,10 @@ module.exports = (sequelize, DataTypes) =>{
             User.belongsTo(models.Company, {
                 foreignKey: 'company_id'
             })
+
+            User.hasMany(models.RefreshToken, {
+                foreignKey: 'user_id'
+            })
         }
     }
 
@@ -42,6 +46,11 @@ module.exports = (sequelize, DataTypes) =>{
                     const rawValue = this.getDataValue('name')
                     return rawValue ? rawValue.toUpperCase() : null
                 }
+            },
+            status: {
+                type: DataTypes.ENUM('active', 'blocked', 'suspended'),
+                defaultValue: 'active',
+                allowNull: false
             },
             email: {
                 type: DataTypes.STRING(100),
@@ -84,8 +93,12 @@ module.exports = (sequelize, DataTypes) =>{
                     }
 
                     return age;
-                    }
                 }
+            },
+            kyc_status: {
+                type: DataTypes.ENUM('pending', 'verified', 'rejected'),
+                defaultValue: 'pending',
+                allowNull: false
             },
             password: {
                 type: DataTypes.STRING,
@@ -125,6 +138,10 @@ module.exports = (sequelize, DataTypes) =>{
             company_role: {
                 type: DataTypes.STRING,
                 allowNull: true
+            },
+            accepted_terms_at: {
+                type: DataTypes.DATE,
+                allowNull: false
             }
         },
         {
@@ -138,6 +155,23 @@ module.exports = (sequelize, DataTypes) =>{
             ]
         }
     )
+
+    User.beforeValidate((user) => {
+        if (user.birth_date) {
+            const birthDate = new Date(user.birth_date);
+            const today = new Date();
+            let calculatedAge = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                calculatedAge--;
+            }
+
+            if (calculatedAge < 14) {
+                throw new Error('ECA_DIGITAL_BLOCK: Usuários menores de 14 anos não podem se cadastrar na plataforma.');
+            }
+        }
+    });
 
     User.beforeCreate(async (user)=> {
         const passwordWithPepper = user.password + pepper

@@ -62,4 +62,32 @@ async function activePendingIssues(companyId) {
     return false
 }
 
-module.exports = { createPayment, updatePayment, verifyPayment, activePendingIssues }
+async function confirmAndUpgradePlan(payment) {
+    await updatePayment(payment)
+
+    const subDb = await db.Subscription.findByPk(payment.externalReference)
+    
+    if(!subDb) {
+        console.error('[WEBHOOK][PAYMENT] Subscription not found for upgrade', payment.externalReference)
+        return false
+    }
+
+    const companyId = subDb.company_id
+    const hasPendingIssues = await activePendingIssues(companyId)
+
+    if (hasPendingIssues) {
+        console.log(`[WEBHOOK][PAYMENT] Company ${companyId} has pending issues, plan upgrade ignored.`)
+        return false
+    }
+
+    const companyDb = await db.Company.findByPk(companyId)
+    if(companyDb && companyDb.plan_id !== subDb.plan_id) {
+        await companyDb.update({ plan_id: subDb.plan_id })
+        await subDb.update({ status: 'ACTIVE' })
+        console.log(`[WEBHOOK][PAYMENT] Company ${companyId} upgraded to plan ${subDb.plan_id}`)
+    }
+
+    return true
+}
+
+module.exports = { createPayment, updatePayment, verifyPayment, activePendingIssues, confirmAndUpgradePlan }

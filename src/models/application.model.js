@@ -28,6 +28,14 @@ module.exports = (sequelize, DataTypes)=>{
                 type: DataTypes.UUID,
                 allowNull: false
             },
+            ai_score: {
+                type: DataTypes.INTEGER,
+                allowNull: true
+            },
+            ai_reason: {
+                type: DataTypes.TEXT,
+                allowNull: true
+            }
 
         },
         {

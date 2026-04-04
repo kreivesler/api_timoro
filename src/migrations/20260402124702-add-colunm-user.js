@@ -7,6 +7,11 @@ module.exports = {
       type: Sequelize.DATEONLY,
       allowNull: false
     })
+
+    await queryInterface.addColumn('users', 'accepted_terms_at', {
+      type: Sequelize.DATE,
+      allowNull: false
+    })
   },
 
   async down (queryInterface, Sequelize) {

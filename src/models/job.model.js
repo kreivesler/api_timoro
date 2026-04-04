@@ -77,6 +77,11 @@ module.exports = (sequelize, DataTypes)=>{
             country: {
                 type: DataTypes.STRING,
                 allowNull: false
+            },
+            is_apprentice: {
+                type: DataTypes.BOOLEAN,
+                defaultValue: false,
+                allowNull: false
             }
 
         },
@@ -86,6 +91,18 @@ module.exports = (sequelize, DataTypes)=>{
             tableName: 'jobs',
             timestamps: true,
             underscored: true,
+            scopes: {
+                for_minors: {
+                    where: {
+                        is_apprentice: true
+                    }
+                },
+                for_adults: {
+                    where: {
+                        is_apprentice: false
+                    }
+                }
+            },
             indexes: [
                 { fields: ['company_id']},
                 { fields: ['remote']},

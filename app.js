@@ -18,6 +18,7 @@ const cvSkillRoutes = require('./src/routes/cvskill.routes')
 const experienceRoutes = require('./src/routes/experience.routes')
 const applicationRoutes = require('./src/routes/application.routes')
 const notificationRoutes = require('./src/routes/notification.routes')
+const adminRoutes = require('./src/routes/admin.routes')
 
 const corsConfig = require('./src/config/cors.config')
 
@@ -52,6 +53,7 @@ app.use(globalLimiter)
 app.use('/webhooks', asaasWebhook)
 
 //routes
+app.use('/admin', adminRoutes)
 app.use('/auth', authRoutes)
 app.use('/plans', planRoutes)
 app.use('/users', userRoutes)

@@ -6,12 +6,12 @@ const role = require('../middlewares/role.middleware')
 const validate = require('../middlewares/validate.middleware')
 const schema = require('../schemas/company.schema')
 
-const create = require('../controllers/company/create.controller')
-const getById = require('../controllers/company/getById.controller')
-const update = require('../controllers/company/update.controller')
-const remove = require('../controllers/company/delete.controller')
-const count = require('../controllers/company/count.controller')
-const search = require('../controllers/company/search.controller')
+const create = require('../controllers/company').create
+const getById = require('../controllers/company').getById
+const update = require('../controllers/company').update
+const remove = require('../controllers/company').destroy
+const count = require('../controllers/company').count
+const search = require('../controllers/company').search
 
 router.post('/', auth, role({ userTypes: ['company','admin_global'], companyRoles: ['owner']}), validate(schema.create), create)
 router.get('/count',auth, role({userTypes: ['admin_global']}), count)
