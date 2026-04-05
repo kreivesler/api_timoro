@@ -19,7 +19,7 @@ const upload = multer({
     limits: { fileSize: 5 * 1024 * 1024 } // 5MB limit max for privacy
 })
 
-router.post('/kyc/verify', auth, role({ userTypes: ['candidate'] }), upload.fields([{ name: 'document', maxCount: 1 }, { name: 'selfie', maxCount: 1 }]), kyc)
+router.post('/kyc/verify', auth, role({ userTypes: ['candidate', 'company'] }), upload.fields([{ name: 'document', maxCount: 1 }, { name: 'selfie', maxCount: 1 }]), kyc)
 
 
 router.post('/', role({ userTypes: ['viewer','company'], companyRoles: ['owner','admin']}),validate(schema.create), create)

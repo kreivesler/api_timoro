@@ -169,3 +169,42 @@ Responda EXATAMENTE neste template JSON:
         throw new Error("Não foi possível processar a validação facial no momento.");
     }
 }
+
+exports.validateCompanyCnpj = async (documentBuffer, docMimeType, companyCnpj) => {
+    try {
+        if (!ai) throw new Error("AI Credentials not configured")
+
+        const prompt = `Você é um rigoroso auditor de Juntas Comerciais.
+Avalie o documento anexo (que deve ser um Cartão CNPJ ou Contrato Social). Verifique as seguintes condições:
+1. Verifique rigorosamente se a foto do documento apresenta sinais de manipulação, sobreposição de texto digital em fontes falsas.
+2. O documento possui impresso o EXATO número de CNPJ: ${companyCnpj}?
+
+Responda EXATAMENTE neste template JSON e nada mais:
+{
+  "is_frauded_or_manipulated": <true/false>,
+  "cnpj_match": <true/false>,
+  "reason": "<relato muito curto justificando se aprovou ou reprovou>"
+}`
+
+        const docPart = {
+            inlineData: {
+                data: documentBuffer.toString("base64"),
+                mimeType: docMimeType
+            }
+        };
+
+        const response = await ai.models.generateContent({
+            model: 'gemini-2.5-flash',
+            contents: [prompt, docPart],
+            config: {
+                responseMimeType: "application/json"
+            }
+        });
+
+        return JSON.parse(response.text());
+
+    } catch (err) {
+        console.error("[AI CNPJ KYC] Error validating CNPJ:", err.message);
+        throw new Error("Não foi possível processar a validação do CNPJ no momento.");
+    }
+}
