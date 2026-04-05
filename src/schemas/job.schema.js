@@ -43,8 +43,8 @@ module.exports = jobSchema = {
         })
     }),
     listJobsPerCompany: z.object({
-        query: z.object({
-            company_id: z.uuidv4().trim(),
+        params: z.object({
+            id: z.uuidv4().trim(),
             page: z.coerce.number()
         })
     }),
