@@ -7,10 +7,11 @@ const userSchema = {
     create: z.object({
         body: z.object({
             name: z.string().min(10).max(150).regex(regexValidate.name).trim(),
+            birth_date: z.string().min(10).trim(),
             email: z.email().min(10).max(100).trim(),
-            cpf: z.string().min(11).max(14).regex(regexValidate.cpf).trim(),
+            cpf: z.string().min(11).max(14).regex(regexValidate.cpf).trim().optional(),
             password: z.string().min(5).max(8).regex(regexValidate.password).trim(),
-            phone_number: z.string().min(9).max(11).regex(regexValidate.phone).trim(),
+            phone_number: z.string().min(9).max(11).regex(regexValidate.phone).trim().optional(),
             user_type: z.enum(userType),
             country: z.string().min(3).optional(),
             state: z.string().min(2).optional(),
